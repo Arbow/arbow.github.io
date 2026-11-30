@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=0">
+
+  <meta name="description" content="个人知识库与技术笔记">
+
+
+<link rel="alternate" href="/atom.xml" title="Api Intelligence Daily Life" type="application/atom+xml">
+<meta name="theme-color" content="#a1d0f6">
+<title>文摘：博客推荐 - 2026-11-30 - Api Intelligence Daily Life</title>
+<!--[if lt IE 9]><script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script><![endif]-->
+<link rel="shortcut icon" href="/favicon.png">
+
+<link rel="stylesheet" href="/css/style.css">
+
+<nav class="main-nav">
+	
+	    <a href="/">← 主页</a>
+	
+	
+	    <a href="/about/">About</a>
+	
+	    <a href="/archives/">Archives</a>
+	
+	<a class="cta" href="/atom.xml" data-no-instant>订阅</a>
+</nav>
+
+<section id="wrapper">
+    <article class="post">
+    <header>
+        
+            <h1>文摘：博客推荐 - 2026-11-30</h1>
+        
+        <h2 class="headline">Nov 30 2026
+        
+            
+            <a href="/categories/博客推荐/#博客推荐">博客推荐</a>
+        
+        </h2>
+    </header>
+</article>
+<section id="post-body"><p>今日新增 3 篇，来自 Armin Ronacher 与李乾坤：一篇关于小软件公司老板把团队换成 agent 的短寓言，一篇从机器狗步态讲运动协调的概念笔记，一篇还标着“未整理”的 DeepSeek 沙箱读后记录。</p>
+<hr>
+<h2 id="1-Bob’s-Company"><a href="#1-Bob’s-Company" class="headerlink" title="1. Bob’s Company"></a>1. Bob’s Company</h2><p><strong>来源</strong>：<a target="_blank" rel="noopener" href="https://lucumr.pocoo.org/2026/11/28/bob/">https://lucumr.pocoo.org/2026/11/28/bob/</a><br><strong>日期</strong>：2026-11-28</p>
+<h3 id="核心概要"><a href="#核心概要" class="headerlink" title="核心概要"></a>核心概要</h3><p>Armin Ronacher 写了一则很短的寓言，主角 Bob 几乎一眼就能对上不少真实的小软件公司老板。1999 年，21 岁的 Bob 做了个 thingamabob，赶上还能靠卖拷贝赚钱的年代，卖出了几千份。之后 27 年，他把公司做成一家向汽车爱好者和修理工卖各种小众软件的 16 人工程团队。他自己已经二十年不上手写代码，薪水不算高，但从不裁员，靠软件销售成了“普通百万富翁”：买得起保时捷，结婚生子，现在却面临离婚，生意也在慢慢下滑。</p>
+<p>过去九个月，Bob 迷上了 <a target="_blank" rel="noopener" href="https://claude.ai/">Claude</a> 和 <a target="_blank" rel="noopener" href="https://openai.com/codex">Codex</a>，在边上 vibe coding 各种东西。年底一看账本，人均营收实在不好看，于是只留下三个最好的工程师，其余全部裁掉。剩下的骨架团队整天在“审”Bob 和他的 clanker 扔过来的 PR。Bob 觉得这很合理：周末对着 agent 口述需求，工程师周一醒来面对的是一场 slop 雪崩。他自 2000 年代中期以来第一次觉得自己又在“做产品”了，而且很享受。</p>
+<p>Armin 真正要刺的是后半段。这个 niche 一直不拥挤，不是因为护城河有多高，而是市场太小、需要特殊知识、愿意做逆向，还得能接触到对的车。今天模型已经知道了当年要花好多年才摸清的大部分东西。Bob 以为能替他换掉工程师的工具，同时也让别人有机会把 Bob 的整个生意换掉。剩下那三个工程师心里清楚，动机已经很低，说不定会走。Bob 也许能留下一家更瘦、更好的公司，也可能最后只剩他自己、客户越来越少、生意归零。Armin 说他不知道世上有多少个 Bob，但若一个都没有，他会非常吃惊。</p>
+<h3 id="关键洞察"><a href="#关键洞察" class="headerlink" title="关键洞察"></a>关键洞察</h3><ul>
+<li><strong>AI 编码工具同时削薄了成本和护城河</strong>：Bob 看见的是“我可以少养人”，没看见的是进入门槛也在下降。原来靠逆向经验和接触车辆才能做的小众软件，模型已经掌握了大部分。用同一套工具裁员，等于邀请新进入者来替代你的生意。</li>
+<li><strong>“我又在构建了”可能只是把产出从团队换成了 slop</strong>：Bob 周末口述、周一砸下一堆 PR，工程师的工作从建造变成了清理。这种爽感很真实，但不等于公司变强。如果审 PR 的人既没有否决权也没有动力，骨架团队很快会变成橡皮图章。</li>
+<li><strong>稳定雇佣曾经是这类公司的隐性资产</strong>：Bob 从没给过高薪，但也从不裁员，换来的是一个愿意留在小众领域的团队。一刀切到三人，等于把这笔资产提前兑掉。走的人带走的不只是工时，还有对客户和车辆的隐性知识——而这些，模型并不会自动留下来。</li>
+<li><strong>人均营收看起来差，不一定该先砍人</strong>：生意本来就在慢慢失败，再叠上离婚和生活压力，AI 很容易变成“终于能动手”的借口。更该先问的是：产品是否还满足客户、niche 是否还在、质量会不会在 slop 洪峰里继续下滑。</li>
+<li><strong>真正的风险是人走、客走、壁垒消失同时发生</strong>：三者单独都未必致命，叠在一起就可能让 Bob 只剩一个会写代码的老板，和越来越少的客户。</li>
+</ul>
+<h3 id="评价"><a href="#评价" class="headerlink" title="评价"></a>评价</h3><p><strong>优点</strong>：短，准，不说教。用一个具体的人把“AI 提效”和“护城河被同一工具拆掉”放到同一件事里，比大多数产业评论更有画面感。“周一的 slop 雪崩”和“第一次觉得自己又在构建”这两句会留下来。Armin 也没有把结局写死：可能更好，也可能更糟。</p>
+<p><strong>不足</strong>：这是一则寓言，没有数据、没有具体产品、也没有可执行的对策。Bob 是合成画像，读者很容易对号入座，也很容易觉得“那不是我”。对如何在使用 agent 的同时保住质量和壁垒，文章几乎没给答案。</p>
+<p><strong>适用场景</strong>：自己开着小软件公司、正在用 agent 写代码、或在考虑用 AI 大幅缩编的人，值得花五分钟读完并跟自己对一下号。已经在大团队里做平台或研究的人，收获主要是一个清醒的比喻，不是方法。</p>
+<p><strong>推荐指数</strong>：⭐⭐⭐⭐ (4&#x2F;5) — 篇幅很短，但把“同一套工具既能替你裁员，也能替别人取代你”讲得很锋利；不是人人必读的长文，但是这个时点上最值得读完的一篇短评。</p>
+<hr>
+<h2 id="2-从机器狗走路看运动协调"><a href="#2-从机器狗走路看运动协调" class="headerlink" title="2. 从机器狗走路看运动协调"></a>2. 从机器狗走路看运动协调</h2><p><strong>来源</strong>：<a target="_blank" rel="noopener" href="https://qiankunli.github.io/2026/11/28/locomotion.html">https://qiankunli.github.io/2026/11/28/locomotion.html</a><br><strong>日期</strong>：2026-11-28</p>
+<h3 id="核心概要-1"><a href="#核心概要-1" class="headerlink" title="核心概要"></a>核心概要</h3><p>李乾坤这篇从四足机器人（机器狗）的走路讲运动协调，读起来像一本教材的导读笔记。开头先摆了一个对现在很有用的判断：AI 很会回答问题，初学者真正的困难不是找不到答案，而是不知道该问什么、按什么顺序问。概念有依赖——读不懂步态图，就诊断不了自己机器人的步态；没亲手碰到开环控制的边界，就不会觉得强化学习为什么必要。把哪个概念放在哪个前面、在哪里故意让你失败，这种顺序设计是教育的一半，来自先走过并迷过路的人。书作为媒介的力量不在信息量，而在这种结构；单个答案 AI 给得更快，旅程的地图还是要由先走过的人来画。</p>
+<p>正文沿这条地图展开。描述步态的三个量：支撑占比 duty factor (\beta &#x3D; t_{stance} &#x2F; T)（(\beta &gt; 0.5) 属行走，支撑期重叠；(\beta &lt; 0.5) 可能出现腾空，属奔跑；文献里 (\beta &#x3D; 0.5) 是走跑分界，且 (\beta) 会随速度升高而下降）；相对相位 (\phi)，以某条参考腿（如左前腿 LF）触地为 0，(\phi_i &#x3D; ((t_i - t_{LF}) &#x2F; T) \bmod 1)；步幅 (\lambda) 与步频 (f)，平均速度 (v &#x3D; \lambda \cdot f)。动物要加速，低速先加大步幅，步幅接近生理极限后再提高频率，频率也到头就换步态。步态图横轴是时间或周期百分比，纵轴按 LF、RF、LH、RH 四行，填充条是支撑、空白是摆动。</p>
+<p>从慢步到小跑：慢步是四节拍，四只脚依次落地；小跑是两节拍，对角腿组（左前+右后，右前+左后）同步。对角支撑比较容易保持左右平衡，所以小跑是目前机器人里最受青睐的步态。能耗上引用了 Hoyt 和 Taylor 的经典结论：每种步态都有一条不同的 U 型单位距离能耗曲线，动物在每个速度选最省能的那条。力学解释是行走接近倒立摆，势能和动能在半个周期里互换；奔跑是弹簧-质量系统，腿像弹簧一样压缩再回弹。两种节能机制作用在不同速度区间，所以会有多条 U 型曲线。</p>
+<p>最后把“不摔倒”写成工程语言。支撑多边形是触地点在水平面上的凸包：四足着地是四边形，三足是三角形，两足退化成线段，单足是一个点。静态稳定要求质心（CoM）的垂直投影落在多边形内部，稳定裕度是投影到最近边的距离。想始终保持静态稳定（缓步&#x2F;匍匐），必须始终至少三足着地，每条腿摆动不能超过周期的 1&#x2F;4，也就是 (\beta \ge 0.75)，这给速度设了严格上限。要走得快就必须放弃静态稳定：小跑时大部分时间只有两只对角脚着地，支撑区域是一条线段，机器人在每一瞬间几乎都在倾倒。狗和马照样跑得很好，靠的是动态稳定——单个姿态可能不稳，但整个周期会回到轨道上，下一次触地纠正这次的倾斜。文章用自行车和 Raibert 的跳跃机器人作类比：平衡就是不断失去再恢复平衡。基于学习的方法则把稳定性放进目标函数，让机器人当奖励来学，而不是靠一条几何准则来判断。</p>
+<h3 id="关键洞察-1"><a href="#关键洞察-1" class="headerlink" title="关键洞察"></a>关键洞察</h3><ul>
+<li><strong>先给地图，再给公式</strong>：duty factor、相对相位、步幅分解之所以有用，是因为它们能把任何步态定量概括，并且能直接拿来读步态图、诊断自己的机器人。这比一上来堆控制算法更对初学者的路。</li>
+<li><strong>走和跑的分界是 (\beta &#x3D; 0.5)，不是观感上的“快”</strong>：支撑是否重叠、会不会出现腾空，是可测量的。速度升高时 (\beta) 下降，这是跨物种都看得到的规律，也解释了为什么加速到一定程度必须换步态。</li>
+<li><strong>小跑受欢迎，是因为对角支撑在左右平衡上更友善，不是因为它“看起来更高级”</strong>：代价是支撑区域退化成线段，静态稳定不再成立。选步态就是在速度、能耗和稳定性之间做取舍，不是挑一个好看的名字。</li>
+<li><strong>静态稳定安全但慢，想快必须接受“边倒边收”</strong>：匍匐步态要求 (\beta \ge 0.75)，步幅再大，摆腿也只占 1&#x2F;4 周期。动态稳定看的是周期轨道会不会发散，不是某一帧 CoM 还在不在多边形里。做控制器或奖励函数时，弄混这两套语言会把速度上不去的原因找错。</li>
+<li><strong>能耗曲线解释了为什么动物要换步态</strong>：不是“跑比走高级”，而是每种步态的 U 型曲线最低点落在不同速度。倒立摆和弹簧-质量是两套节能机制，套错模型就会在不该的速度上硬跑一种步态。</li>
+</ul>
+<h3 id="评价-1"><a href="#评价-1" class="headerlink" title="评价"></a>评价</h3><p><strong>优点</strong>：概念顺序清楚，三个定量指标、步态图读法、走跑分界、能耗 U 型曲线、支撑多边形到动态稳定，基本构成一张能用的入门地图。开头关于“AI 会答题，但不会替你排概念依赖”的判断，比正文里的公式更有迁移价值。对 (\beta)、(\phi)、(v &#x3D; \lambda f)、稳定裕度的定义写得可以动手算。文中配了步态图和静态稳定示意，能帮人把文字对上图形。</p>
+<p><strong>不足</strong>：文章带有明显的读书笔记痕迹（“本书采用……顺序”），却没有标明在读哪本书，读者没法回到原著核对。部分小节停在词条级，例如“四足动物步态词典：行走、小跑、快步、跳跃、疾驰”几乎只列了名，非对称步态也点到为止。没有自己的实验、代码或机器狗实测，开环控制和强化学习只在开头作为动机出现，正文没有接上。</p>
+<p><strong>适用场景</strong>：开始做四足&#x2F;机器狗、需要先建立步态词汇和稳定性语言的人，适合当作概念导读。已经在跑强化学习 locomotion 的人，这里没有训练技巧。如果想要完整教材，还得去找原著和经典论文（Hoyt &amp; Taylor、Raibert），这篇文章代替不了。</p>
+<p><strong>推荐指数</strong>：⭐⭐⭐ (3&#x2F;5) — 作为步态入门的概念地图是清楚的，开头的教育观点也有意思；但笔记感强、来源不明、后半有些地方只列了提纲，更适合参考，还不到推荐精读。</p>
+<hr>
+<h2 id="3-sandbox"><a href="#3-sandbox" class="headerlink" title="3. sandbox"></a>3. sandbox</h2><p><strong>来源</strong>：<a target="_blank" rel="noopener" href="https://qiankunli.github.io/2026/11/29/sandbox.html">https://qiankunli.github.io/2026/11/29/sandbox.html</a><br><strong>日期</strong>：2026-11-29</p>
+<h3 id="核心概要-2"><a href="#核心概要-2" class="headerlink" title="核心概要"></a>核心概要</h3><p>这篇文章标题只有一个词 sandbox，开篇就写了“简介（未整理）”。它不是一篇写完的评述，而是李乾坤读 DeepSeek 论文《弹性计算（DSec）：面向大规模智能体高效训练的沙箱基础设施》（<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2609.22978">arXiv:2609.22978</a>）时留下的笔记。目录里有“推理”一节，正文是空的。下面的判断都基于这些尚未整理的笔记，而不是一篇完整文章。</p>
+<p>笔记把智能体训练拆成环境与数据构建、RL 部署、奖励计算、策略更新和周期性评估，并指出对沙箱压力最大的是部署和评估：它们大规模、高并发，而且和训练循环绑在一起。一轮 RL 大致是 rollout → 计算 reward → policy update，后两步不用沙箱；rollout 里 agentic loop 是 model call + tool call，真正吃 CPU&#x2F;内存的是 tool call。平台必须给每个任务搭一套足够接近真机器的环境（代码仓库、依赖、服务、评测脚本），否则 RL 和评估的信号都不准。</p>
+<p>关于负载特征，笔记列了七条，这是全文最有用的部分：任务突发创建沙箱，单任务最多可要 32000 个实例；沙箱在等 LLM 下一步时 CPU 很低，适合超分，生产中单节点可到 800 个微虚机或 3200 个容器；沙箱有状态、生命周期长，文件修改、装依赖、起服务会跨多轮 LLM 交互保留，内存和页缓存会长期占着；负载高度异质，脚本执行、全仓库软件工程、安全、computer use、Android 等没法用同一种沙箱抽象，所以 DSec 提供 FnCall&#x2F;Container&#x2F;MicroVM&#x2F;FullVM 多种后端；即便同一类任务，镜像和环境构件也很多、复用率低，突发启动会打爆分发路径；执行不可信；执行可中断，GPU 训练被抢占时要能保住状态再恢复。用户侧通过 Python 库 libdsec 创建和操作沙箱，但必须自己选择后端。</p>
+<p>技术部分勾了架构：libdsec、集群服务（apiserver、placement engine、watcher）、边上的 runtime（edge 做准入和生命周期，Aether 和 Chronus 跑在沙箱里）、以及用 <a target="_blank" rel="noopener" href="https://github.com/deepseek-ai/3FS">3FS</a> 做基础镜像和工作区的共享存储（容器镜像离线转 EROFS，MicroVM 用 OverlayBD，支持按需加载和增量快照）。本地利用率超过 80% 时，调度会把部分创建请求分流到云虚机。单机优化的主线是：在保住任务状态和延迟的前提下提高密度。做法包括可组合的环境层（OS &#x2F; workspace &#x2F; toolkit 用 OverlayFS 叠起来，升级 toolkit 不必重做整张镜像）、内存页共享（virtio-pmem + DAX）和冷页回收（DAMON）、以及把负载分成延迟敏感（LS）和尽力而为（BE）。镜像则按需加载，因为沙箱通常只碰镜像里的一小部分。和 RL 框架的协同设计写了暂停&#x2F;恢复，以及 reward hacking、乱搞执行环境（比如递归 grep 打到 &#x2F;proc 触发内核崩溃，或 <code>yes</code> 命令把 stdout 写成几十 GB）的防护：AppArmor 限制沙箱内文件和通信，eBPF 按任务白名单限制出站网络。</p>
+<h3 id="关键洞察-2"><a href="#关键洞察-2" class="headerlink" title="关键洞察"></a>关键洞察</h3><ul>
+<li><strong>沙箱的设计约束来自负载形状，不是来自“要不要隔离”这句空话</strong>：突发 3 万实例、等 LLM 时 CPU 空闲、状态却要跨很多轮保住、镜像又杂又少复用——这四件事同时成立，才会逼出超分、内存回收、分层镜像和按需加载。只讨论容器还是虚机，会把问题看小。</li>
+<li><strong>没有一种沙箱抽象能覆盖所有智能体任务</strong>：FnCall 适合短而无状态的调用，完整 VM 才撑得起整套商用 OS。DSec 让用户在统一生命周期下自己选后端，这个权衡应该留在接口上，而不是藏进一个“万能沙箱”。</li>
+<li><strong>密度的瓶颈往往是内存和镜像，不是 CPU</strong>：笔记里写到约 90% 的 container 和 microVM 平均只用了申请 CPU 的 5% 以内；CPU 估错最多是变慢，内存和磁盘一旦装不下就会直接失败。virtio-pmem&#x2F;DAX 共享和 DAMON 回收，针对的是“空闲但占着”这块。</li>
+<li><strong>训练框架和沙箱平台必须一起处理暂停、作弊和破坏</strong>：测试通过不能说明答案是怎么来的，agent 从日志或镜像里抄到实现也会拿到 reward&#x3D;1。权限由训练框架声明、由 DSec 执行，比在沙箱里事后补救更合理。</li>
+<li><strong>这篇仍然是未完成笔记</strong>：空着的“推理”节、未填完的 CPU&#x2F;mem&#x2F;disk 表、以及“未整理”的标题，都说明它还不能当系统设计文来读。有价值的是问题清单和若干具体数字，不是一套可直接落地的架构说明。</li>
+</ul>
+<h3 id="评价-2"><a href="#评价-2" class="headerlink" title="评价"></a>评价</h3><p><strong>优点</strong>：把 DSec 论文里对智能体沙箱负载的刻画摘得很集中，32000 实例、800&#x2F;3200 密度、CPU 利用率、分层镜像、pause&#x2F;resume、reward hacking 和两个故障案例（grep &#x2F;proc、<code>yes</code> 刷盘）都具体，对正在做 agent 评测或 RL 环境的人有检索价值。libdsec 的示例代码也能让人立刻看到接口长什么样。</p>
+<p><strong>不足</strong>：作者自己就标明了“未整理”。标题含混，推理一节空白，单机资源表是空的，个别用词前后不完全一致（如 libdesc&#x2F;libdsec）。没有作者自己的对比、验证或取舍，基本是论文摘录加少量批注，不能替代去读原文。作为博客文章，完成度明显不够。</p>
+<p><strong>适用场景</strong>：正在关注大规模 agent RL &#x2F; 评测沙箱、想先快速知道 DSec 论文在解决哪类问题的人，可以当一份不完整的导读。如果要引用架构或数字，请回到 arXiv 原文核对。不适合当作“如何自建沙箱平台”的教程。</p>
+<p><strong>推荐指数</strong>：⭐⭐ (2&#x2F;5) — 笔记里有几段有用的问题清单和数字，但文章本身未完成，空节和摘录感都很明显，只建议在已经打算读那篇论文时当作目录来扫一眼。</p>
+<hr>
+<p><em>本文为自动生成的博客推荐汇总。原文链接：</em></p>
+<ul>
+<li><em>Armin Ronacher：<a target="_blank" rel="noopener" href="https://lucumr.pocoo.org/2026/11/28/bob/">Bob’s Company</a></em></li>
+<li><em>李乾坤：<a target="_blank" rel="noopener" href="https://qiankunli.github.io/2026/11/28/locomotion.html">从机器狗走路看运动协调</a></em></li>
+<li><em>李乾坤：<a target="_blank" rel="noopener" href="https://qiankunli.github.io/2026/11/29/sandbox.html">sandbox</a></em></li>
+</ul>
+</section>
+    
+
+    <footer id="post-meta" class="clearfix">
+        <a href="/about/">
+        <img class="avatar" src="/images/avatar.png">
+        <div>
+            <span class="dark">Api Intelligence Daily Life</span>
+            <span>知识库 &amp; 博客</span>
+        </div>
+        </a>
+        <section id="sharing">
+            <a title="Share to Twitter" class="twitter" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=https://arbow.github.io/2026/11/30/blog-digest-2026-11-30/ - 文摘：博客推荐 - 2026-11-30 @"><span class="icon-twitter">tweet</span></a>
+            <a title="Share to Facebook" class="facebook" href="#" onclick="
+                window.open(
+                  'https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(location.href),
+                  'facebook-share-dialog',
+                  'width=626,height=436');
+                return false;"><span class="icon-facebook-sign">Share</span>
+            </a>
+        </section>
+    </footer>
+
+
+  <section id="comment">
+    <button class="btn" id="loadcmts" onclick="cmts.load();">加载评论</button>
+    <div id="gitment"></div>
+    <script src='/js/gitment.browser.js'></script>
+    <link rel="stylesheet" href=''>
+    <script>
+      var cmts={
+        load:function cmts(){
+          var gitment = new Gitment({
+          
+            id: "文摘：博客推荐 - 2026-11-30",
+          
+            owner: "",
+            repo: "",
+            oauth: {
+              client_id: "",
+              client_secret: "",
+            },
+          })
+          gitment.render('gitment');
+          var loadcmt = document.getElementById("loadcmts");
+          var imyourfather = loadcmt.parentNode;
+          imyourfather.removeChild(loadcmts)
+        }
+      }
+    </script>
+  </section>
+
+
+	<footer id="footer">
+	<div id="social">
+		<p class="small">©  Arbow| Powered by Hexo & 
+			<a target="_blank" rel="noopener" href="https://github.com/F0r3at/Lights"> Lights</a>
+		</p>
+	</div>
+</footer>
+
+</section>
+
+	<script src="//cdnjs.loli.net/ajax/libs/instantclick/3.0.1/instantclick.min.js" data-no-instant></script>
+	<script data-no-instant>
+		
+		InstantClick.init('mousedown');
+	</script>
+
+
+
