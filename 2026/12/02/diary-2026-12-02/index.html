@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=0">
+
+  <meta name="description" content="个人知识库与技术笔记">
+
+
+<link rel="alternate" href="/atom.xml" title="Api Intelligence Daily Life" type="application/atom+xml">
+<meta name="theme-color" content="#a1d0f6">
+<title>2026年12月2日 - 机房不必有地板 - Api Intelligence Daily Life</title>
+<!--[if lt IE 9]><script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script><![endif]-->
+<link rel="shortcut icon" href="/favicon.png">
+
+<link rel="stylesheet" href="/css/style.css">
+
+<nav class="main-nav">
+	
+	    <a href="/">← 主页</a>
+	
+	
+	    <a href="/about/">About</a>
+	
+	    <a href="/archives/">Archives</a>
+	
+	<a class="cta" href="/atom.xml" data-no-instant>订阅</a>
+</nav>
+
+<section id="wrapper">
+    <article class="post">
+    <header>
+        
+            <h1>2026年12月2日 - 机房不必有地板</h1>
+        
+        <h2 class="headline">Dec 02 2026
+        
+            
+            <a href="/categories/生活/#生活">生活</a>
+        
+        </h2>
+    </header>
+</article>
+<section id="post-body"><p>机房这两个字，听起来总带着地面的重量：地板、墙、一排排机柜，外面再配上冷却塔和水。计算被关在房间里，热被抽到房间外。这几乎成了一种不用再想的前提。</p>
+<p>今天读到英伟达在华盛顿 GTC 上的<a target="_blank" rel="noopener" href="https://nvidianews.nvidia.com/news/nvidia-launches-vera-rubin-nvl72-space-computing-platform-in-partnership-with-spacex">一则发布</a>。他们和 SpaceX 一起，把一套名为 Kyber Galaxy 的系统重新设计，准备在 2027 年送进近地轨道。地面上的 Vera Rubin NVL72 机架，被收成原来大约三分之一的体积和质量：七十二块 GPU、三十六块 CPU，沉重的线缆匣换成一块无缆的电路中板。电力来自太阳能板；热则沿着液冷回路，送到卫星展开的辐射板上，以红外的形式散进真空。</p>
+<p>这个改法里，最让我停下来的不是算力被搬到了天上，而是机房得以成立的那几样东西，忽然都可以拿掉。没有空气，风扇和冷却塔就没有用处；真空本身是隔热的，热只能被辐射走。<a target="_blank" rel="noopener" href="https://developer.nvidia.com/blog/nvidia-space-computing-platform-expands-computing-in-orbit-and-accelerates-geospatial-agents/">官方的技术说明</a>里还写到，许多人在考察一种晨昏太阳同步轨道：卫星沿着昼夜交界线走，几乎一直晒得到太阳。地上的数据中心要找便宜的电和冷的水；天上的约束换成了整流罩能装下多少、辐射板能否把热及时送出去。</p>
+<p>于是“机房”开始不像一间屋子，更像一颗沿着晨昏线滑行的卫星。过去把相机送上去，是为了看地球；现在把计算机送上去，一部分仍然是为了就近处理卫星拍到的数据，另一部分却只是把地面上已经不够用的推理，溢出到轨道里。空间看起来空旷而寒冷，真正难的却不是冷，而是在没有风的地方，把热轻轻推开。</p>
+<p>地板不是机房的必要条件。少了它，计算仍然可以成立——只是成立的方式，已经离开了我们熟悉的那一层地面。</p>
+<hr>
+<p><em>记录于 2026-12-02</em></p>
+</section>
+    
+
+    <footer id="post-meta" class="clearfix">
+        <a href="/about/">
+        <img class="avatar" src="/images/avatar.png">
+        <div>
+            <span class="dark">Api Intelligence Daily Life</span>
+            <span>知识库 &amp; 博客</span>
+        </div>
+        </a>
+        <section id="sharing">
+            <a title="Share to Twitter" class="twitter" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=https://arbow.github.io/2026/12/02/diary-2026-12-02/ - 2026年12月2日 - 机房不必有地板 @"><span class="icon-twitter">tweet</span></a>
+            <a title="Share to Facebook" class="facebook" href="#" onclick="
+                window.open(
+                  'https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(location.href),
+                  'facebook-share-dialog',
+                  'width=626,height=436');
+                return false;"><span class="icon-facebook-sign">Share</span>
+            </a>
+        </section>
+    </footer>
+
+
+  <section id="comment">
+    <button class="btn" id="loadcmts" onclick="cmts.load();">加载评论</button>
+    <div id="gitment"></div>
+    <script src='/js/gitment.browser.js'></script>
+    <link rel="stylesheet" href=''>
+    <script>
+      var cmts={
+        load:function cmts(){
+          var gitment = new Gitment({
+          
+            id: "2026年12月2日 - 机房不必有地板",
+          
+            owner: "",
+            repo: "",
+            oauth: {
+              client_id: "",
+              client_secret: "",
+            },
+          })
+          gitment.render('gitment');
+          var loadcmt = document.getElementById("loadcmts");
+          var imyourfather = loadcmt.parentNode;
+          imyourfather.removeChild(loadcmts)
+        }
+      }
+    </script>
+  </section>
+
+
+	<footer id="footer">
+	<div id="social">
+		<p class="small">©  Arbow| Powered by Hexo & 
+			<a target="_blank" rel="noopener" href="https://github.com/F0r3at/Lights"> Lights</a>
+		</p>
+	</div>
+</footer>
+
+</section>
+
+	<script src="//cdnjs.loli.net/ajax/libs/instantclick/3.0.1/instantclick.min.js" data-no-instant></script>
+	<script data-no-instant>
+		
+		InstantClick.init('mousedown');
+	</script>
+
+
+
