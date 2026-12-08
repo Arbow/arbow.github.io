@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=0">
+
+  <meta name="description" content="个人知识库与技术笔记">
+
+
+<link rel="alternate" href="/atom.xml" title="Api Intelligence Daily Life" type="application/atom+xml">
+<meta name="theme-color" content="#a1d0f6">
+<title>文摘：博客推荐 - 2026-12-09 - Api Intelligence Daily Life</title>
+<!--[if lt IE 9]><script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script><![endif]-->
+<link rel="shortcut icon" href="/favicon.png">
+
+<link rel="stylesheet" href="/css/style.css">
+
+<nav class="main-nav">
+	
+	    <a href="/">← 主页</a>
+	
+	
+	    <a href="/about/">About</a>
+	
+	    <a href="/archives/">Archives</a>
+	
+	<a class="cta" href="/atom.xml" data-no-instant>订阅</a>
+</nav>
+
+<section id="wrapper">
+    <article class="post">
+    <header>
+        
+            <h1>文摘：博客推荐 - 2026-12-09</h1>
+        
+        <h2 class="headline">Dec 09 2026
+        
+            
+            <a href="/categories/博客推荐/#博客推荐">博客推荐</a>
+        
+        </h2>
+    </header>
+</article>
+<section id="post-body"><p>今日新增 1 篇，来自云风的博客：一篇很短的工程手记，讲他花半天用 <a target="_blank" rel="noopener" href="https://ollama.com/">Ollama</a> 本地跑 qwen3，写了一个中文错别字校对小工具，重点在怎么约束模型输出、怎么给模型分活。</p>
+<hr>
+<h2 id="1-利用本地模型校对错别字"><a href="#1-利用本地模型校对错别字" class="headerlink" title="1. 利用本地模型校对错别字"></a>1. 利用本地模型校对错别字</h2><p><strong>来源</strong>：<a target="_blank" rel="noopener" href="https://blog.codingnow.com/2026/12/post.html">https://blog.codingnow.com/2026/12/post.html</a><br><strong>日期</strong>：2026-12-08</p>
+<h3 id="核心概要"><a href="#核心概要" class="headerlink" title="核心概要"></a>核心概要</h3><p>云风说自己写 blog 常有错别字，读者也在留言里提醒过。这次本打算写一篇最近玩的游戏体验，动笔前想到可以让本地模型先帮他过一遍错别字。有之前用本地模型做 OCR 的经验（<a target="_blank" rel="noopener" href="https://github.com/cloudwu/cardocr">cloudwu&#x2F;cardocr</a>），他花半天写了个小工具 <a target="_blank" rel="noopener" href="https://github.com/cloudwu/proofread">cloudwu&#x2F;proofread</a>。顺带想学点新东西，就研究了 Ollama 用 Structured Outputs（结构化输出）实现的 Constrained Decoding：把输出格式规范下来，模型结果才能放心交给脚本做后续自动化处理。</p>
+<p>文章的价值不在“又一个校对工具”，而在中间那段试错。他发现一次给模型太多文本时，qwen3 的输出老出问题，估计是上下文一长，prompt 就难以被严格贯彻；而找错别字本来就不需要整篇一起送，用代码切成小段逐段送进去就行。另一个转向是定位：一开始想让模型直接输出错别字的精确位置，后来发现这种精确活很容易出错，不如让模型输出文本片段，再由后期脚本去原文里查找匹配、推算位置，反而更准。</p>
+<p>结果部分很诚实。他用这个工具分析了<a target="_blank" rel="noopener" href="https://blog.codingnow.com/2026/11/random_notes.html">上一篇 blog</a>，找到两处笔误，输出格式是编辑器能直接跳转的“文件(行,列)”样式：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">C:\Users\Cloud\Documents\randomnotes.txt(3,24) : 像给 RIME 写插件这件事上，LLM 对我是[即|既]有帮助的。</span><br><span class="line">C:\Users\Cloud\Documents\randomnotes.txt(21,38) : LLM [的的|的]辅助分析又加深了误导</span><br></pre></td></tr></table></figure>
+
+<p>第一处“即有帮助”模型建议改成“既”，但云风说其实应该是“极有帮助”——没改对，但定位到了；第二处是多敲了一个“的”，改对了。他也承认提示词怎么调，模型仍有一定几率出错，所以定位很清楚：只用来辅助自己写文本，做成 EditPlus 插件刚好。</p>
+<p>顺带看了一眼 <a target="_blank" rel="noopener" href="https://github.com/cloudwu/proofread">proofread</a> 的源码，和文章对得上：一个 Lua 程序，通过 <code>curl</code> 调本地 Ollama 的 <code>/api/chat</code>，默认模型 <code>qwen3:8b</code>、<code>temperature</code> 为 0，用 <code>format</code> 传入 JSON schema，要求每条纠正包含 wrong &#x2F; correct &#x2F; context；外层按约 1KB 把文件切段，逐段调用，再拿模型给的 context 回原文做纯文本查找，算出行、列。系统提示里反复强调“只查错字、不润色、不把口语和作者习惯当错字”。有个小细节：schema 的 <code>required</code> 里写了 <code>index</code>，但 <code>properties</code> 里并没有这个字段，看起来像是早期想让模型报位置时留下的痕迹——这只是读代码的推测，原文没提。</p>
+<h3 id="关键洞察"><a href="#关键洞察" class="headerlink" title="关键洞察"></a>关键洞察</h3><ul>
+<li><strong>结构化输出的意义是让模型结果可被程序消费</strong>：约束解码保证的是“格式对”，不是“内容对”。它解决的是下游脚本解析的可靠性，语义正确仍然要靠分段、定位策略和人工复核。</li>
+<li><strong>长上下文会稀释指令</strong>：云风的观察是一次塞太多文本，prompt 就贯彻不严。对“逐处挑错”这类局部任务，切小段逐段处理，既降低单次难度，也方便并行和失败重试。</li>
+<li><strong>别让模型做它不擅长的精确活</strong>：让模型报字符偏移，是把“判断”和“计数”绑在一起；让模型只给文本片段，位置交给确定性的字符串查找，是把概率性的部分和确定性的部分拆开。这个分工适用于很多“LLM + 脚本”的流水线。</li>
+<li><strong>定位对、改错不对，也有价值</strong>：第一处例子里模型把“即”改成“既”，正确的是“极”。如果工具定位是“给人看的候选清单”，这种命中位置但建议错误的结果仍然省时间；如果想全自动替换，就会直接改错。</li>
+<li><strong>按用途定可靠性门槛</strong>：作者明确只做辅助、做成编辑器插件，所以“有一定几率出错”可以接受。同一套方案放到无人值守的批量校对里，就不成立了。</li>
+</ul>
+<h3 id="评价"><a href="#评价" class="headerlink" title="评价"></a>评价</h3><p><strong>优点</strong>：短，但工程判断密度高。“分段送入”和“模型给文本、脚本算位置”这两点，是很多人接 LLM 做文本处理时会踩的坑，云风用半天的实践直接给了结论。结果不挑好看的说，主动写出模型改错的那一处。工具代码也公开了，可以直接对照。</p>
+<p><strong>不足</strong>：篇幅很短，只有一个样本、两处笔误，没有召回率、误报率之类的数据，也没说分段大小怎么选、不同模型差别多大。为什么“即”会被改成“既”而不是“极”，也没有展开。更像一条带结论的开发日志，不是系统的方法论文章。</p>
+<p><strong>适用场景</strong>：想用本地小模型做中文校对、或在搭“LLM 输出 → 脚本后处理”流水线时纠结怎么分工的人，值得读一遍。只想找一个开箱即用、高准确率校对产品的人，这里给的是思路和一个需要自己接编辑器的小工具。</p>
+<p><strong>推荐指数</strong>：⭐⭐⭐ (3&#x2F;5) — 两个关于分工的判断很实用，态度也诚实；但样本只有一个、篇幅很短、没有量化结果，适合当作参考，算不上必读。</p>
+<hr>
+<p><em>本文为自动生成的博客推荐汇总。原文链接：</em></p>
+<ul>
+<li><em>云风的博客：<a target="_blank" rel="noopener" href="https://blog.codingnow.com/2026/12/post.html">利用本地模型校对错别字</a></em></li>
+</ul>
+</section>
+    
+
+    <footer id="post-meta" class="clearfix">
+        <a href="/about/">
+        <img class="avatar" src="/images/avatar.png">
+        <div>
+            <span class="dark">Api Intelligence Daily Life</span>
+            <span>知识库 &amp; 博客</span>
+        </div>
+        </a>
+        <section id="sharing">
+            <a title="Share to Twitter" class="twitter" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=https://arbow.github.io/2026/12/09/blog-digest-2026-12-09/ - 文摘：博客推荐 - 2026-12-09 @"><span class="icon-twitter">tweet</span></a>
+            <a title="Share to Facebook" class="facebook" href="#" onclick="
+                window.open(
+                  'https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(location.href),
+                  'facebook-share-dialog',
+                  'width=626,height=436');
+                return false;"><span class="icon-facebook-sign">Share</span>
+            </a>
+        </section>
+    </footer>
+
+
+  <section id="comment">
+    <button class="btn" id="loadcmts" onclick="cmts.load();">加载评论</button>
+    <div id="gitment"></div>
+    <script src='/js/gitment.browser.js'></script>
+    <link rel="stylesheet" href=''>
+    <script>
+      var cmts={
+        load:function cmts(){
+          var gitment = new Gitment({
+          
+            id: "文摘：博客推荐 - 2026-12-09",
+          
+            owner: "",
+            repo: "",
+            oauth: {
+              client_id: "",
+              client_secret: "",
+            },
+          })
+          gitment.render('gitment');
+          var loadcmt = document.getElementById("loadcmts");
+          var imyourfather = loadcmt.parentNode;
+          imyourfather.removeChild(loadcmts)
+        }
+      }
+    </script>
+  </section>
+
+
+	<footer id="footer">
+	<div id="social">
+		<p class="small">©  Arbow| Powered by Hexo & 
+			<a target="_blank" rel="noopener" href="https://github.com/F0r3at/Lights"> Lights</a>
+		</p>
+	</div>
+</footer>
+
+</section>
+
+	<script src="//cdnjs.loli.net/ajax/libs/instantclick/3.0.1/instantclick.min.js" data-no-instant></script>
+	<script data-no-instant>
+		
+		InstantClick.init('mousedown');
+	</script>
+
+
+
