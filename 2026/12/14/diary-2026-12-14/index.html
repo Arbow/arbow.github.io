@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=0">
+
+  <meta name="description" content="个人知识库与技术笔记">
+
+
+<link rel="alternate" href="/atom.xml" title="Api Intelligence Daily Life" type="application/atom+xml">
+<meta name="theme-color" content="#a1d0f6">
+<title>2026年12月14日 - 写给 nobody 的语言 - Api Intelligence Daily Life</title>
+<!--[if lt IE 9]><script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script><![endif]-->
+<link rel="shortcut icon" href="/favicon.png">
+
+<link rel="stylesheet" href="/css/style.css">
+
+<nav class="main-nav">
+	
+	    <a href="/">← 主页</a>
+	
+	
+	    <a href="/about/">About</a>
+	
+	    <a href="/archives/">Archives</a>
+	
+	<a class="cta" href="/atom.xml" data-no-instant>订阅</a>
+</nav>
+
+<section id="wrapper">
+    <article class="post">
+    <header>
+        
+            <h1>2026年12月14日 - 写给 nobody 的语言</h1>
+        
+        <h2 class="headline">Dec 14 2026
+        
+            
+            <a href="/categories/生活/#生活">生活</a>
+        
+        </h2>
+    </header>
+</article>
+<section id="post-body"><p>一门编程语言，通常是给人用的：语法要好读，报错要看得懂，背后还得有一群愿意互相帮忙的人。今天读到 Armin Ronacher 的随笔 <a target="_blank" rel="noopener" href="https://lucumr.pocoo.org/2026/12/13/a-language-for-nobody/">A Language For Nobody</a>，标题直译是“一门写给 nobody 的语言”，让人不禁想：如果写代码的主要是 agent，读代码的也主要是 agent，那门语言到底是写给谁的？</p>
+<p>Armin 回顾了自己今年早些时候的一篇文章，当时他猜想会出现专为 agent 设计的语言。十个月过去，他认为变化比预想更快：人们还没来得及坐下来设计给 agent 用的语言，就已经到了 agent 自己替 agent 造语言的阶段。</p>
+<p>他观察到，去年用 Go 还有明显好处，近几个月却明显转向了 Rust。他引用 Anthropic 的 Kately Lesse 的访谈：Anthropic 把 API 服务的 Python 技术栈迁到了 Rust，大部分是自动化完成的；有意思的是，他们做这个选择时并不熟悉 Rust，还放弃了之前因为“快、对人友好”而选的 Go。Armin 的解释是，Rust 的类型系统和 borrow checker 能在运行前提供更多验证，让 agent 写出的代码大体安全。对人来说 Go 的折中很好，对不需要“好读”的 agent 来说，编译期多一层把关反而更值钱。</p>
+<p>代价也随之而来。以前只有 Rust 用户才操心的编译慢、磁盘占用大，如今成了高并发 agent 工作流的痛点，于是冒出一批 Rust 编译器分支，他称之为“slopfork”。再往前一步，是整门语言都由 agent 为 agent 构建，比如 11 月宣布的 Blood。这类事能做成，他认为一个关键原因是周围有大量“参照物”：可以拿原版实现和测试作对照，一点点改进。</p>
+<p>文章后半段从技术转向了人。Armin 说，他进入这个行业，就是因为语言社区，以及那些相处起来很愉快的人。Python 和 Rust 之所以好，一个重要原因是它们的“保质期”以十年计，社区因此能孕育出指导、关系和真正的友谊。他很难想象，人们会对纯粹由机器造出来的东西投入同样的关心。如果迁移成本足够低，押注一门寿命不明的新语言也许划算，只是那样一来，你可能就成了一个只有一个人的语言社区。</p>
+<p>我挺喜欢这个说法。过去选一门语言，某种程度上也是选一群人：读他们写的书，参加他们的聚会，遇到难题时知道该去哪里问。如果语言变成可以随时造、随时换的工具，效率也许更高，但这种“加入某个地方”的感觉可能会淡掉。</p>
+<p>一门语言写给 nobody，听起来有点冷清。可 nobody 也许不是“没有人”，而是“不一定是人”。至于那些原本围在语言旁边的人，会在哪里重新聚起来，大概还要再等一阵子才看得清。</p>
+<hr>
+<p><em>记录于 2026-12-14</em></p>
+</section>
+    
+
+    <footer id="post-meta" class="clearfix">
+        <a href="/about/">
+        <img class="avatar" src="/images/avatar.png">
+        <div>
+            <span class="dark">Api Intelligence Daily Life</span>
+            <span>知识库 &amp; 博客</span>
+        </div>
+        </a>
+        <section id="sharing">
+            <a title="Share to Twitter" class="twitter" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=https://arbow.github.io/2026/12/14/diary-2026-12-14/ - 2026年12月14日 - 写给 nobody 的语言 @"><span class="icon-twitter">tweet</span></a>
+            <a title="Share to Facebook" class="facebook" href="#" onclick="
+                window.open(
+                  'https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(location.href),
+                  'facebook-share-dialog',
+                  'width=626,height=436');
+                return false;"><span class="icon-facebook-sign">Share</span>
+            </a>
+        </section>
+    </footer>
+
+
+  <section id="comment">
+    <button class="btn" id="loadcmts" onclick="cmts.load();">加载评论</button>
+    <div id="gitment"></div>
+    <script src='/js/gitment.browser.js'></script>
+    <link rel="stylesheet" href=''>
+    <script>
+      var cmts={
+        load:function cmts(){
+          var gitment = new Gitment({
+          
+            id: "2026年12月14日 - 写给 nobody 的语言",
+          
+            owner: "",
+            repo: "",
+            oauth: {
+              client_id: "",
+              client_secret: "",
+            },
+          })
+          gitment.render('gitment');
+          var loadcmt = document.getElementById("loadcmts");
+          var imyourfather = loadcmt.parentNode;
+          imyourfather.removeChild(loadcmts)
+        }
+      }
+    </script>
+  </section>
+
+
+	<footer id="footer">
+	<div id="social">
+		<p class="small">©  Arbow| Powered by Hexo & 
+			<a target="_blank" rel="noopener" href="https://github.com/F0r3at/Lights"> Lights</a>
+		</p>
+	</div>
+</footer>
+
+</section>
+
+	<script src="//cdnjs.loli.net/ajax/libs/instantclick/3.0.1/instantclick.min.js" data-no-instant></script>
+	<script data-no-instant>
+		
+		InstantClick.init('mousedown');
+	</script>
+
+
+
