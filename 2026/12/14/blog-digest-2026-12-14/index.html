@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=0">
+
+  <meta name="description" content="个人知识库与技术笔记">
+
+
+<link rel="alternate" href="/atom.xml" title="Api Intelligence Daily Life" type="application/atom+xml">
+<meta name="theme-color" content="#a1d0f6">
+<title>文摘：博客推荐 - 2026-12-14 - Api Intelligence Daily Life</title>
+<!--[if lt IE 9]><script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script><![endif]-->
+<link rel="shortcut icon" href="/favicon.png">
+
+<link rel="stylesheet" href="/css/style.css">
+
+<nav class="main-nav">
+	
+	    <a href="/">← 主页</a>
+	
+	
+	    <a href="/about/">About</a>
+	
+	    <a href="/archives/">Archives</a>
+	
+	<a class="cta" href="/atom.xml" data-no-instant>订阅</a>
+</nav>
+
+<section id="wrapper">
+    <article class="post">
+    <header>
+        
+            <h1>文摘：博客推荐 - 2026-12-14</h1>
+        
+        <h2 class="headline">Dec 14 2026
+        
+            
+            <a href="/categories/博客推荐/#博客推荐">博客推荐</a>
+        
+        </h2>
+    </header>
+</article>
+<section id="post-body"><p>今日新增 1 篇，来自 Armin Ronacher：一篇偏观点的随笔，讨论当编程语言开始”由 agent 为 agent 而造”时，语言选择的标准、Rust 编译器的各种分支，以及语言社区会受到什么影响。</p>
+<hr>
+<h2 id="1-A-Language-For-Nobody"><a href="#1-A-Language-For-Nobody" class="headerlink" title="1. A Language For Nobody"></a>1. A Language For Nobody</h2><p><strong>来源</strong>：<a target="_blank" rel="noopener" href="https://lucumr.pocoo.org/2026/12/13/a-language-for-nobody/">https://lucumr.pocoo.org/2026/12/13/a-language-for-nobody/</a><br><strong>日期</strong>：2026-12-13</p>
+<h3 id="核心概要"><a href="#核心概要" class="headerlink" title="核心概要"></a>核心概要</h3><p>Armin 回顾了自己今年早些时候写的 <a target="_blank" rel="noopener" href="https://lucumr.pocoo.org/2026/2/9/a-language-for-agents/">关于 agent 用什么语言</a> 的文章。当时的设想是，会出现为 agent 设计的语言，而且大概会从 Go 和 effect system 里借鉴不少东西。十个月过去，尝试做”agent 语言”的人确实一下子多了起来；但他认为变化比预想更快：与其说人们坐下来设计给 agent 用的语言，不如说已经到了 agent 自己为 agent 造语言的阶段。</p>
+<p>第一条线索是语言偏好的迁移。他说去年用 Go 有明显好处，但近几个月明显转向了 <a target="_blank" rel="noopener" href="https://www.rust-lang.org/">Rust</a>。他引用 Anthropic 的 Kately Lesse 在 Pragmatic Engineer 上的访谈：Anthropic 把 API 服务（包括 messages API）的 Python 技术栈迁到了 Rust，而且大部分是自动化完成的；更有意思的是，他们是在不熟悉 Rust 的情况下做的这个选择，并且放弃了之前作为”中间地带”（快、对人友好）而选的 Go。Armin 的解释是，Rust 比 Go 在运行之前能提供更多验证：类型系统和 borrow checker 让 agent 写出的代码大体上是安全的。代价是，以前只有 Rust 用户才在意的问题，现在摆到了更多人面前——糟糕的编译模型带来的编译慢、磁盘占用大，正在成为高并发 agent 工作流的主要痛点。</p>
+<p>于是出现了第二类现象：Rust 编译器的分支。他提到 <a target="_blank" rel="noopener" href="https://github.com/makepad/relax">Relax</a>、<a target="_blank" rel="noopener" href="https://github.com/DioxusLabs/rustd">rustd</a>、<a target="_blank" rel="noopener" href="https://github.com/indexable-inc/blaze">blaze</a> 等”slopfork”，并说据他观察，其中多数作者没有语言或编译器设计背景。也有知名团队：Astral 的实验项目 <a target="_blank" rel="noopener" href="https://github.com/astral-experiments/ohm">Ohm</a> 是 Rust 工具链的传统 fork，让 agent 不断尝试以换取更快的编译和更小的磁盘占用，结果编译快了两倍多，磁盘占用大约减半。他指出 Rust 项目对 AI 的态度比较复杂，参与者大多持怀疑态度；上游也在改进（比如 nightly 上启用并行前端），但他说这比不上”agent 大军”。</p>
+<p>第三类是整门语言都由 agent 为 agent 构建。Kit Langton 在 11 月宣布的 <a target="_blank" rel="noopener" href="https://blood-lang.org/">Blood</a> 想在 Anomaly 的场景里替代 Rust：它对 effect 做类型化，据说把代码存在 sqlite 里，并且没有 unsafe；最初据称不到 12 小时就做了出来，现在据说已有 3.5 万次提交，并已用于他们替换命令行工具的代码（用 blood 重写 fd、du、jq、awk）。Armin 认为这类事能做成，是因为有大量”参照物”（oracle）：可以拿原版 Rust 实现和测试作为对照，去改进语言的编译效率和 token 效率。类似的思路也出现在语言之外，比如 Astral 让 Codex 用 Rust 写了一个 CPython 字节码编译器，在 PyPI 前 1 万个包上输出完全一致。他重申之前的观点：一套优秀的测试就是重实现所需的全部，而现在 agent 几乎能针对任何现有工具生成一套很好的测试。</p>
+<p>接着他转到代码风格。他回忆自己吐槽 Astra 时说过，Astra 产出的代码从人的角度看是客观糟糕的，但 Astra 在 SlopCodeBench 上名列前茅——它不为人类读者写代码，而是追求 token 效率和 agent 可读性。他认为这种情况没有改善：Astra 6.3 作为模型非常出色，但生成的代码”看起来令人反感”，放进传统代码库会让人抵触。他不认为这是训练缺陷，而是”为 agent 写的代码”本来就会是这个样子。他描述了一种分裂：有人为人写代码，有人让 agent 写代码而且从不看，有人试图站在中间那块正在消失的地带。</p>
+<p>最后一部分是关于人的。语言由人写时，背后有承担责任的人、有社区、有一起相处很愉快的人。他进入这个行业就是因为语言社区；Python 和 Rust 之所以好，一个重要原因是它们的”保质期”以十年计，社区因此能孕育指导、关系和真正的友谊。他很难想象，人们会对纯粹由机器造出来的东西投入同样的关心。现有社区也在站队：Zig 禁止 LLM 贡献，而它当时最知名的用户 Bun 转向了 Rust；Rust 处在中间，但对 AI 群体来说也称不上友好。过去人们看重语言的长保质期和社区，因为维护很难；现在，是自己造一门语言来支撑公司，还是押注别人可能两年后就不再维护的”slop 语言”？他说他想说”不会”，但现实是成本可能值得——只要能迁走，为什么不赌一把？只不过那样你可能就成了一个只有一个人的语言社区。他没有给出结论，只说也许人与人的联结会从编程语言和框架转移到”某个领域里基于 AI 的软件工程”社区，也许语言和社区的寿命会比他现在估计的更长。</p>
+<h3 id="关键洞察"><a href="#关键洞察" class="headerlink" title="关键洞察"></a>关键洞察</h3><ul>
+<li><strong>选语言的标准正在从”对人友好”转向”对 agent 可验证”</strong>：Anthropic 在不熟悉 Rust 的情况下选 Rust 而不是 Go，Armin 给出的理由是类型系统和 borrow checker 在运行前就能挡住更多错误。对人类来说 Go 的折中很好，但对不需要”好读”的 agent 来说，编译期多一层验证更值钱。</li>
+<li><strong>Rust 的编译模型成了 agent 时代的新瓶颈</strong>：编译慢和磁盘占用大，在人手工编译时是可以忍受的麻烦，在大量 agent 并发编译时被放大。这也是编译器分支大量出现的直接动机。</li>
+<li><strong>“有参照物就能爬山”是 agent 造语言和重实现的关键条件</strong>：Blood 可以对照 Rust 原版的 ripgrep 实现和测试来优化；CPython 字节码编译器可以用输出一致性来校验；他自己用 readline 二进制生成测试来重写 lineread。这比”agent 很强”更能解释为什么这些项目可行——前提是有一个已知正确的参照。</li>
+<li><strong>为 agent 写的代码风格可能不会回到人类习惯</strong>：Astra 在 benchmark 上领先、但代码让人不愿合入，他把它看作方向而非 bug。团队需要想清楚：代码是给谁看的，以及人类审查还要不要保留。</li>
+<li><strong>语言的”保质期”假设正在松动</strong>：如果迁移成本足够低，押注一门寿命不明的语言也变得可以接受。代价是社区和长期维护责任可能消失，最后变成”一个人的语言社区”。</li>
+</ul>
+<h3 id="评价"><a href="#评价" class="headerlink" title="评价"></a>评价</h3><p><strong>优点</strong>：把几件看似分散的事串成了一条线——Rust 取代 Go、编译器分支、agent 自造语言、代码风格变化、社区分化——并用”参照物&#x2F;测试套件”解释了为什么 agent 能快速重实现语言和工具，这个视角比单纯感叹”AI 写代码”更有解释力。最后关于人和社区的部分真诚，也没有强行给结论。</p>
+<p><strong>不足</strong>：整体是观点随笔，论据多来自访谈、推文和项目宣传。Blood 的”12 小时”、”3.5 万次提交”原文都用了”apparently&#x2F;supposedly”，作者自己也没有核实；Ohm 的”快两倍多、磁盘减半”同样是转述。标题”A Language For Nobody”在正文里没有直接展开，需要读者自己体会。对”怎么应对”没有给出具体建议。</p>
+<p><strong>适用场景</strong>：关注 AI 编程工具链、在考虑团队技术栈（Go &#x2F; Rust &#x2F; 自研语言）走向的工程师，或者关心开源语言社区变化的人，值得一读。想找具体技术对比、性能数据或迁移方案的人，这篇提供不了。</p>
+<p><strong>推荐指数</strong>：⭐⭐⭐⭐ (4&#x2F;5) — 观点清晰、有一条贯穿的逻辑线，而且触及了语言选择和社区这类长期问题；但证据多为二手转述，也缺少可操作的结论，所以不到必读。</p>
+<hr>
+<p><em>本文为自动生成的博客推荐汇总。原文链接：</em></p>
+<ul>
+<li><em>Armin Ronacher：<a target="_blank" rel="noopener" href="https://lucumr.pocoo.org/2026/12/13/a-language-for-nobody/">A Language For Nobody</a></em></li>
+</ul>
+</section>
+    
+
+    <footer id="post-meta" class="clearfix">
+        <a href="/about/">
+        <img class="avatar" src="/images/avatar.png">
+        <div>
+            <span class="dark">Api Intelligence Daily Life</span>
+            <span>知识库 &amp; 博客</span>
+        </div>
+        </a>
+        <section id="sharing">
+            <a title="Share to Twitter" class="twitter" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=https://arbow.github.io/2026/12/14/blog-digest-2026-12-14/ - 文摘：博客推荐 - 2026-12-14 @"><span class="icon-twitter">tweet</span></a>
+            <a title="Share to Facebook" class="facebook" href="#" onclick="
+                window.open(
+                  'https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(location.href),
+                  'facebook-share-dialog',
+                  'width=626,height=436');
+                return false;"><span class="icon-facebook-sign">Share</span>
+            </a>
+        </section>
+    </footer>
+
+
+  <section id="comment">
+    <button class="btn" id="loadcmts" onclick="cmts.load();">加载评论</button>
+    <div id="gitment"></div>
+    <script src='/js/gitment.browser.js'></script>
+    <link rel="stylesheet" href=''>
+    <script>
+      var cmts={
+        load:function cmts(){
+          var gitment = new Gitment({
+          
+            id: "文摘：博客推荐 - 2026-12-14",
+          
+            owner: "",
+            repo: "",
+            oauth: {
+              client_id: "",
+              client_secret: "",
+            },
+          })
+          gitment.render('gitment');
+          var loadcmt = document.getElementById("loadcmts");
+          var imyourfather = loadcmt.parentNode;
+          imyourfather.removeChild(loadcmts)
+        }
+      }
+    </script>
+  </section>
+
+
+	<footer id="footer">
+	<div id="social">
+		<p class="small">©  Arbow| Powered by Hexo & 
+			<a target="_blank" rel="noopener" href="https://github.com/F0r3at/Lights"> Lights</a>
+		</p>
+	</div>
+</footer>
+
+</section>
+
+	<script src="//cdnjs.loli.net/ajax/libs/instantclick/3.0.1/instantclick.min.js" data-no-instant></script>
+	<script data-no-instant>
+		
+		InstantClick.init('mousedown');
+	</script>
+
+
+
