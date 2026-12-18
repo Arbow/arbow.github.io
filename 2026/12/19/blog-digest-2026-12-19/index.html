@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=0">
+
+  <meta name="description" content="个人知识库与技术笔记">
+
+
+<link rel="alternate" href="/atom.xml" title="Api Intelligence Daily Life" type="application/atom+xml">
+<meta name="theme-color" content="#a1d0f6">
+<title>文摘：博客推荐 - 2026-12-19 - Api Intelligence Daily Life</title>
+<!--[if lt IE 9]><script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script><![endif]-->
+<link rel="shortcut icon" href="/favicon.png">
+
+<link rel="stylesheet" href="/css/style.css">
+
+<nav class="main-nav">
+	
+	    <a href="/">← 主页</a>
+	
+	
+	    <a href="/about/">About</a>
+	
+	    <a href="/archives/">Archives</a>
+	
+	<a class="cta" href="/atom.xml" data-no-instant>订阅</a>
+</nav>
+
+<section id="wrapper">
+    <article class="post">
+    <header>
+        
+            <h1>文摘：博客推荐 - 2026-12-19</h1>
+        
+        <h2 class="headline">Dec 19 2026
+        
+            
+            <a href="/categories/博客推荐/#博客推荐">博客推荐</a>
+        
+        </h2>
+    </header>
+</article>
+<section id="post-body"><p>今日新增 1 篇，来自 OpenAI Engineering：一篇工程博客，介绍 ChatGPT 新的回答系统 Intelligent UI，讲清楚了为什么要抛弃”Markdown &#x2F; 预置卡片 &#x2F; 内联 HTML”的老路子，以及支撑新格式的服务端编译器、客户端运行时和原生渲染器是怎么搭起来的。</p>
+<hr>
+<h2 id="1-How-we-built-Intelligent-UI-in-ChatGPT"><a href="#1-How-we-built-Intelligent-UI-in-ChatGPT" class="headerlink" title="1. How we built Intelligent UI in ChatGPT"></a>1. How we built Intelligent UI in ChatGPT</h2><p><strong>来源</strong>：<a target="_blank" rel="noopener" href="https://openai.com/index/how-we-built-intelligent-ui">https://openai.com/index/how-we-built-intelligent-ui</a><br><strong>日期</strong>：2026-12-18</p>
+<h3 id="核心概要"><a href="#核心概要" class="headerlink" title="核心概要"></a>核心概要</h3><p>OpenAI 的 Andrew Chen 和 Ethan Kay 介绍了 ChatGPT 的新回答系统 Intelligent UI：让模型针对每个问题生成一个专门的界面来回答，而不只是输出一段文字。他们把这次改动称为 ChatGPT 上线以来回答系统最大的几次更新之一。文章开头用一组示例展示效果：星轨为什么弯曲的示意图、草稿对比的 diff 视图、三对二节奏练习、按人数缩放的食谱、两地时差下的”共同清醒时间”、最近八次 5K 成绩的图表。</p>
+<p>文章先回顾了 ChatGPT 回答格式的演变。前几年默认用 Markdown，紧凑、省 token、方便流式渲染，模型在预训练里也早就学会了，但它只能做文字和基础排版。之后团队试了两条路：一是让模型直接写内联 HTML，表达力强，但生成慢（一个很小的交互也要不少 token 描述布局、样式和行为），而且移动端只能放进 WebView，多个 WebView 同时打开时应用有时会崩溃，看起来也像嵌在对话里的网页；二是预先设计好的回答卡片，精致、原生，但用户的问法稍有变化就不够用——比如天气卡片只能展示一个地点，想比较两个城市时只能把卡片放两次，没法并排对比。他们总结出三个目标：HTML 级别的表达力、预置卡片的精致度、日常聊天的响应速度，并押注三者可以兼得。</p>
+<p>新格式是一种类 MDX 的组合：Markdown 加 JSX 加 JavaScript，但组件库是 OpenAI 自己的（比如用 box、text 这类自建组件代替 div、span）。文章给出了几个设计取舍。组件的粒度要足够低，模型才能组合出事先没预料到的界面，又要足够抽象，不必每次重建整套 UI；选熟悉的语法，是为了让训练精力花在品味和判断上，而不是教一门新语言；把 ChatGPT 的风格尽量做进组件默认值，因为普通回答几秒内就开始流式输出，模型只有一次机会写对；Markdown 和组件默认值都省 token；为了能流式展示，系统会自动闭合 JSX 标签和 Markdown，模型还可以用特殊分隔符把某段 JavaScript 写在对应控件出现之前，让用户在回答还没写完时就能操作已经出现的部分；遇到格式覆盖不了的需求（比如 3D 库、Web Audio API），允许模型内联写 HTML 作为逃生口。</p>
+<p>渲染链路新增了三个部件。服务端编译器把模型输出编译成各客户端可执行的 JavaScript 程序，边收 token 边编译：JSX 起始标签一写完就补上隐式结束标签，让组件先显示出来；图片搜索之类的异步工作也能在标签完成时立刻启动，结果就绪后再补进去。客户端运行时执行程序、维护回答的局部状态、处理交互，用自定义 reconciler 找出变化并交给渲染器；因为执行的是模型写的代码，运行时放在隔离的沙箱里，只能通过运行时向渲染器发送安全的 UI 更新，并通过受限 API 执行动作。运行时还会在流式更新之间保持组件身份和状态，比如用户在回答还在输出时拖动了滑块，后续内容到达后滑块不会跳回初始值。渲染器在移动端把组件渲染成原生视图，以接入平台手势、动画、导航、地图等。安全方面，他们用 Daybreak 支持的模型做大规模自动化红队测试，包括尝试把合成数据发到他们控制的蜜罐端点，成功的攻击路径会被加固，直到最强的模型也无法得手。性能方面，早期压测中新链路让各负载的服务端 CPU 使用量翻了一倍多，工程师借助 Codex agent 并行分析各部分，几天内做了几十处优化，上线时增量 CPU 成本降到了低个位数百分比。</p>
+<p>最后一部分谈产品思路：以前团队设计和打磨一组界面供模型挑选，现在模型理解用户意图后可以自己设计界面，团队的投入转向构建和塑造”生成界面的系统”，教模型好的设计和工程原则。</p>
+<h3 id="关键洞察"><a href="#关键洞察" class="headerlink" title="关键洞察"></a>关键洞察</h3><ul>
+<li><strong>流式输出是这套设计的核心约束</strong>：组件默认值、自动闭合标签、JavaScript 分隔符、编译器补隐式结束标签、运行时保持状态，都是为了让用户在模型还在写的时候就能看到、能操作。做生成式界面时，”生成中”的体验和最终效果一样重要。</li>
+<li><strong>熟悉的语法是训练成本的杠杆</strong>：用模型预训练时已经熟悉的 Markdown、JSX、JavaScript，把训练资源留给品味和判断。这是一个值得借鉴的思路：格式设计要考虑模型学它要花多少力气，而不只是表达能力。</li>
+<li><strong>默认值同时解决了质量和 token 效率</strong>：好的默认值让模型少做决定、少写细节，省下的 token 可以花在真正独特的布局和交互上。</li>
+<li><strong>预置卡片的问题在于组合爆炸</strong>：用户需求的多样性远超能提前设计和测试的界面数量，而且模型还要额外判断该不该用卡片、用哪张。这解释了为什么要从”挑界面”转向”生成界面”。</li>
+<li><strong>执行模型生成的代码必须有沙箱和受限 API</strong>：原文明确提到，直接在 chatgpt.com 页面上运行会让代码拥有页面本身的权限；允许模型从运行时发网络请求也可能把数据送出 ChatGPT。任何让模型生成可执行界面的产品都要面对同样的边界问题。</li>
+</ul>
+<h3 id="评价"><a href="#评价" class="headerlink" title="评价"></a>评价</h3><p><strong>优点</strong>：结构清楚，从”为什么 Markdown 不够”讲到格式设计，再到编译、运行、渲染的链路，中间穿插了不少具体的工程决策和理由（组件粒度、默认值、流式、沙箱、状态保持），读完能理解这类系统大致要解决哪些问题。性能部分也给了前后对比：CPU 增量从翻倍多降到低个位数百分比。</p>
+<p><strong>不足</strong>：整体偏架构概述，没有给出组件库的完整清单、格式的具体语法规范或延迟数据，也没有说明 Intelligent UI 目前对哪些用户、哪些平台开放。演示示例都是精心挑选的，没有讨论模型生成的界面出错、不好用或者不一致时怎么办。结尾”通往 AGI 的界面”的说法属于愿景表述，缺少支撑。Daybreak 在文中只作为名称出现，没有解释。</p>
+<p><strong>适用场景</strong>：做 AI 产品前端、对话式界面、生成式 UI 或 agent 输出渲染的工程师值得一读，尤其是关心流式渲染和执行模型生成代码的安全边界的人。只想了解功能怎么用的普通用户，看演示就够了；想找实现细节或可复用方案的开发者，这篇给不出。</p>
+<p><strong>推荐指数</strong>：⭐⭐⭐⭐ (4&#x2F;5) — 一篇有实质内容的工程文章，把生成式界面在格式、流式、原生渲染和安全上的取舍讲得比较具体，对做类似系统的人有参考价值；但停留在概述层面，缺少语法细节、性能数据和可用性限制的讨论，所以不到必读。</p>
+<hr>
+<p><em>本文为自动生成的博客推荐汇总。原文链接：</em></p>
+<ul>
+<li><em>OpenAI Engineering：<a target="_blank" rel="noopener" href="https://openai.com/index/how-we-built-intelligent-ui">How we built Intelligent UI in ChatGPT</a></em></li>
+</ul>
+</section>
+    
+
+    <footer id="post-meta" class="clearfix">
+        <a href="/about/">
+        <img class="avatar" src="/images/avatar.png">
+        <div>
+            <span class="dark">Api Intelligence Daily Life</span>
+            <span>知识库 &amp; 博客</span>
+        </div>
+        </a>
+        <section id="sharing">
+            <a title="Share to Twitter" class="twitter" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=https://arbow.github.io/2026/12/19/blog-digest-2026-12-19/ - 文摘：博客推荐 - 2026-12-19 @"><span class="icon-twitter">tweet</span></a>
+            <a title="Share to Facebook" class="facebook" href="#" onclick="
+                window.open(
+                  'https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(location.href),
+                  'facebook-share-dialog',
+                  'width=626,height=436');
+                return false;"><span class="icon-facebook-sign">Share</span>
+            </a>
+        </section>
+    </footer>
+
+
+  <section id="comment">
+    <button class="btn" id="loadcmts" onclick="cmts.load();">加载评论</button>
+    <div id="gitment"></div>
+    <script src='/js/gitment.browser.js'></script>
+    <link rel="stylesheet" href=''>
+    <script>
+      var cmts={
+        load:function cmts(){
+          var gitment = new Gitment({
+          
+            id: "文摘：博客推荐 - 2026-12-19",
+          
+            owner: "",
+            repo: "",
+            oauth: {
+              client_id: "",
+              client_secret: "",
+            },
+          })
+          gitment.render('gitment');
+          var loadcmt = document.getElementById("loadcmts");
+          var imyourfather = loadcmt.parentNode;
+          imyourfather.removeChild(loadcmts)
+        }
+      }
+    </script>
+  </section>
+
+
+	<footer id="footer">
+	<div id="social">
+		<p class="small">©  Arbow| Powered by Hexo & 
+			<a target="_blank" rel="noopener" href="https://github.com/F0r3at/Lights"> Lights</a>
+		</p>
+	</div>
+</footer>
+
+</section>
+
+	<script src="//cdnjs.loli.net/ajax/libs/instantclick/3.0.1/instantclick.min.js" data-no-instant></script>
+	<script data-no-instant>
+		
+		InstantClick.init('mousedown');
+	</script>
+
+
+
