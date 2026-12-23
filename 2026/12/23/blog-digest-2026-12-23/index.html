@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=0">
+
+  <meta name="description" content="个人知识库与技术笔记">
+
+
+<link rel="alternate" href="/atom.xml" title="Api Intelligence Daily Life" type="application/atom+xml">
+<meta name="theme-color" content="#a1d0f6">
+<title>文摘：博客推荐 - 2026-12-23 - Api Intelligence Daily Life</title>
+<!--[if lt IE 9]><script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script><![endif]-->
+<link rel="shortcut icon" href="/favicon.png">
+
+<link rel="stylesheet" href="/css/style.css">
+
+<nav class="main-nav">
+	
+	    <a href="/">← 主页</a>
+	
+	
+	    <a href="/about/">About</a>
+	
+	    <a href="/archives/">Archives</a>
+	
+	<a class="cta" href="/atom.xml" data-no-instant>订阅</a>
+</nav>
+
+<section id="wrapper">
+    <article class="post">
+    <header>
+        
+            <h1>文摘：博客推荐 - 2026-12-23</h1>
+        
+        <h2 class="headline">Dec 23 2026
+        
+            
+            <a href="/categories/博客推荐/#博客推荐">博客推荐</a>
+        
+        </h2>
+    </header>
+</article>
+<section id="post-body"><p>今日新增 1 篇，来自云风的博客。标题说的是 <a target="_blank" rel="noopener" href="https://github.com/cloudwu/soluna">soluna</a> 项目的近况，但文章的大部分篇幅其实在谈他如何看待 AI 辅助写代码，以及 AI 正在怎样改变他的写作方式。</p>
+<hr>
+<h2 id="1-在-soluna-上的一些工作"><a href="#1-在-soluna-上的一些工作" class="headerlink" title="1. 在 soluna 上的一些工作"></a>1. 在 soluna 上的一些工作</h2><p><strong>来源</strong>：<a target="_blank" rel="noopener" href="https://blog.codingnow.com/2026/12/soluna.html">https://blog.codingnow.com/2026/12/soluna.html</a><br><strong>日期</strong>：2026-12-22</p>
+<h3 id="核心概要"><a href="#核心概要" class="headerlink" title="核心概要"></a>核心概要</h3><p>开头是日常：女儿发烧，本周攀岩取消，原本在玩的游戏也没再打开，时间都花在了 soluna 上。项目本身的改动只有两处被点到：一是因为有新的使用者（一个植物大战僵尸的复刻）提出了实际需求，他把类似去年曾在本地实现过、却一直没合并的 <a target="_blank" rel="noopener" href="https://github.com/memononen/nanovg">nanovg</a> 矢量绘制功能合进了正式仓库；二是最近推特上 sprite stacking（用传统 2D 底层按体素方式堆叠出 3D 效果）很火，团队正在做相关 demo，顺带优化了 soluna 对它的支持。原则是”如非必要、勿增功能”，只有在实际使用中产生的需求才值得推进。</p>
+<p>随后文章转向 AI 写代码。云风观察到一线程序员纷纷转向 AI，最近的修改也是在 AI 辅助下完成的，自己也在本地搭过 <a target="_blank" rel="noopener" href="https://github.com/anomalyco/opencode">OpenCode</a> 熟悉 agent 编码流程，但他自己经手的代码仍然逐字手敲。他给出的理由不是抵触工具，而是写代码对他从来不是瓶颈：没有时间压力，写代码本身有趣、还能当作情绪调节，更重要的是要通过亲手实现去感知真实需求、理解问题。</p>
+<p>关于合作者使用 AI，他的态度是没有必要排斥。他的类比很清楚：软件工程里一直有”自己没有实现的部分”，判断它们的可靠性一半靠对维护者能力的推断，一半靠读代码。AI 写代码的质量已经超过他过去不少历史项目里合作者的水平，所以可以接受与 AI 配合；他大部分会读 AI 写的代码，细节可以略过，但要靠阅读保持对整个项目的”感觉”。</p>
+<p>后半段是更抽象的判断：编码本质上是在权衡约束条件（使用场合、数据规模与分布、做到什么程度算够），关键在于谁更靠近这些信息、谁处理得更有效率，这最终是成本问题。他对比了四五年前与搭档叮当聊过的困境——把想法和人沟通彻底太难，超过直接自己做出来——认为 AI 让传递想法简单了不少。他分别列出 AI 合作的好处（没有情绪负担、可以默认常识）、坏处（AI 不担责，局部表现好反而容易掩盖问题，工程质量最终仍由人承担）和中性的一面（模型多样性有限，领域经验像针对性训练的 LoRA，现阶段训练自己比专门训练机器容易）。</p>
+<p>结尾转到写作：他写博客是为了整理思路、留下思想快照。过去习惯补充大量细节以降低读者获取上下文的成本，现在 AI 让提取上下文更容易，于是他刻意缩短篇幅、提高信息密度。</p>
+<h3 id="关键洞察"><a href="#关键洞察" class="headerlink" title="关键洞察"></a>关键洞察</h3><ul>
+<li><strong>功能由真实使用者驱动</strong>：同一类矢量绘制能力，去年自己用不上就没合并，今年有人在实际项目里需要才进入正式仓库。这是”勿增功能”落到实处的一个例子，比单纯讲克制更有说服力。</li>
+<li><strong>不用 AI 不等于反对 AI</strong>：云风区分了”自己写代码的价值”和”合作者怎么产出代码”，前者关乎理解问题和乐趣，后者关乎可靠性判断。这个区分比”用或不用 AI”的二元争论更实用。</li>
+<li><strong>评估 AI 代码可以沿用评估人类合作者的方法</strong>：根据对作者的了解决定读到什么程度，同时靠阅读维持对整体的感觉。这给”要不要 review AI 代码”一个可操作的答案：大部分要读，细节可略。</li>
+<li><strong>责任无法外包</strong>：AI 局部质量高、又不会担责，反而更容易掩盖会长期推高工程成本的问题。除非只关心最终结果、放弃对项目负责，否则这一点绕不过去。</li>
+<li><strong>解决问题是信息成本问题</strong>：写代码只是执行，真正难的是获得并分析约束条件；谁更靠近信息，谁就更有效率。这也解释了他为什么认为领域经验暂时难以靠通用模型替代。</li>
+</ul>
+<h3 id="评价"><a href="#评价" class="headerlink" title="评价"></a>评价</h3><p><strong>优点</strong>：观点克制、有个人经验支撑，尤其是”和过去与人合作相比”这个参照系，让关于 AI 的讨论落在工程实践上，而不是情绪表态。对自己为何坚持手写代码的解释坦诚，也没有贬低使用 AI 的合作者。</p>
+<p><strong>不足</strong>：标题指向 soluna 的具体工作，但技术内容很少：矢量绘制合并了什么、sprite stacking 支持优化了什么，都只有一两句，没有实现细节、接口变化或 demo 说明。想了解 soluna 近期改动的读者，需要去仓库提交记录里找。文章后半段从编码跳到写作，收束比较随意。</p>
+<p><strong>适用场景</strong>：适合关心”资深程序员如何与 AI 协作、如何为 AI 产出的代码负责”的读者，作为一篇思考随笔来读；不适合当作 soluna 的更新说明或技术文档。</p>
+<p><strong>推荐指数</strong>：⭐⭐⭐ (3&#x2F;5) — 关于 AI 协作、责任和信息成本的思考有独到之处，值得一读；但项目本身的工作交代得太少，信息量偏随笔，作为技术参考价值有限。</p>
+<hr>
+<p><em>本文为自动生成的博客推荐汇总。原文链接：</em></p>
+<ul>
+<li><em>云风的博客：<a target="_blank" rel="noopener" href="https://blog.codingnow.com/2026/12/soluna.html">在 soluna 上的一些工作</a></em></li>
+</ul>
+</section>
+    
+
+    <footer id="post-meta" class="clearfix">
+        <a href="/about/">
+        <img class="avatar" src="/images/avatar.png">
+        <div>
+            <span class="dark">Api Intelligence Daily Life</span>
+            <span>知识库 &amp; 博客</span>
+        </div>
+        </a>
+        <section id="sharing">
+            <a title="Share to Twitter" class="twitter" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=https://arbow.github.io/2026/12/23/blog-digest-2026-12-23/ - 文摘：博客推荐 - 2026-12-23 @"><span class="icon-twitter">tweet</span></a>
+            <a title="Share to Facebook" class="facebook" href="#" onclick="
+                window.open(
+                  'https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(location.href),
+                  'facebook-share-dialog',
+                  'width=626,height=436');
+                return false;"><span class="icon-facebook-sign">Share</span>
+            </a>
+        </section>
+    </footer>
+
+
+  <section id="comment">
+    <button class="btn" id="loadcmts" onclick="cmts.load();">加载评论</button>
+    <div id="gitment"></div>
+    <script src='/js/gitment.browser.js'></script>
+    <link rel="stylesheet" href=''>
+    <script>
+      var cmts={
+        load:function cmts(){
+          var gitment = new Gitment({
+          
+            id: "文摘：博客推荐 - 2026-12-23",
+          
+            owner: "",
+            repo: "",
+            oauth: {
+              client_id: "",
+              client_secret: "",
+            },
+          })
+          gitment.render('gitment');
+          var loadcmt = document.getElementById("loadcmts");
+          var imyourfather = loadcmt.parentNode;
+          imyourfather.removeChild(loadcmts)
+        }
+      }
+    </script>
+  </section>
+
+
+	<footer id="footer">
+	<div id="social">
+		<p class="small">©  Arbow| Powered by Hexo & 
+			<a target="_blank" rel="noopener" href="https://github.com/F0r3at/Lights"> Lights</a>
+		</p>
+	</div>
+</footer>
+
+</section>
+
+	<script src="//cdnjs.loli.net/ajax/libs/instantclick/3.0.1/instantclick.min.js" data-no-instant></script>
+	<script data-no-instant>
+		
+		InstantClick.init('mousedown');
+	</script>
+
+
+
