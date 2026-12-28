@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=0">
+
+  <meta name="description" content="个人知识库与技术笔记">
+
+
+<link rel="alternate" href="/atom.xml" title="Api Intelligence Daily Life" type="application/atom+xml">
+<meta name="theme-color" content="#a1d0f6">
+<title>文摘：博客推荐 - 2026-12-28 - Api Intelligence Daily Life</title>
+<!--[if lt IE 9]><script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script><![endif]-->
+<link rel="shortcut icon" href="/favicon.png">
+
+<link rel="stylesheet" href="/css/style.css">
+
+<nav class="main-nav">
+	
+	    <a href="/">← 主页</a>
+	
+	
+	    <a href="/about/">About</a>
+	
+	    <a href="/archives/">Archives</a>
+	
+	<a class="cta" href="/atom.xml" data-no-instant>订阅</a>
+</nav>
+
+<section id="wrapper">
+    <article class="post">
+    <header>
+        
+            <h1>文摘：博客推荐 - 2026-12-28</h1>
+        
+        <h2 class="headline">Dec 28 2026
+        
+            
+            <a href="/categories/博客推荐/#博客推荐">博客推荐</a>
+        
+        </h2>
+    </header>
+</article>
+<section id="post-body"><p>今日新增 2 篇，来自 Armin Ronacher 和云风的博客。前者是一篇年终回顾，承认自己年初判断模型已经见顶是错的，并顺着这个判断谈开源社区、协作和下一代；后者从辅导孩子数学出发，谈的不是解题技巧，而是识别问题结构、在不同表示之间转换的能力。</p>
+<hr>
+<h2 id="1-Endings-and-Beginnings"><a href="#1-Endings-and-Beginnings" class="headerlink" title="1. Endings and Beginnings"></a>1. Endings and Beginnings</h2><p><strong>来源</strong>：<a target="_blank" rel="noopener" href="https://lucumr.pocoo.org/2026/12/27/endings-and-beginnings/">https://lucumr.pocoo.org/2026/12/27/endings-and-beginnings/</a><br><strong>日期</strong>：2026-12-27</p>
+<h3 id="核心概要"><a href="#核心概要" class="headerlink" title="核心概要"></a>核心概要</h3><p>Armin 开篇就说，回头看这一年，自己错得很厉害。一月时他确信模型已经见顶，软件工程会经历的变化大体已经发生，因为 2026 年大部分时间里写软件的方式和产出的代码看起来都差不多。到年底，他的看法反过来了：拿今天的模型和一年前比，行业正在发生深刻变化。</p>
+<p>他修正的第一件事是瓶颈在哪里。年初他写过<a target="_blank" rel="noopener" href="https://lucumr.pocoo.org/2026/2/13/the-final-bottleneck/">人类现在是瓶颈</a>；年底他认为这已经不成立，因为人正在越来越多地<a target="_blank" rel="noopener" href="https://lucumr.pocoo.org/2026/6/23/the-coming-loop/">离开回路</a>。现在拖后腿的是低效的系统：过去两个月他走进房间，总能听见 MacBook 风扇在转。更多工程师已经把开发挪到云上的临时机器里，听不见风扇，但问题一样——验证要花几分钟，而他们希望落到毫秒级。于是出现了两类推动：一类是更适合 agent 的语言（他另有一篇 <a target="_blank" rel="noopener" href="https://lucumr.pocoo.org/2026/12/13/a-language-for-nobody/">a language for nobody</a>），一类是迭代本身更快的编程环境。这些语言本身也是以挑战人类理解的速度做出来的。<a target="_blank" rel="noopener" href="https://blood-lang.org/">Blood</a> 有 150 万行代码，两个月写成。他认为把它斥为 slop 没有意义：这么快做出来的东西令人震惊地出色，而且不会是最后一个这样交付的编程语言。</p>
+<p>接着他把矛头对准“看代码”这件事。他越来越多地跳过传统软件工程留下的最后几步，并问：我们为什么还在看代码？给人读的编程语言这个概念，在他看来已经显得古老。人们在运行时里试形式化验证，也在试没有语法、甚至没有源码的语言，目标是迭代时做最少的事，同时拿到尽可能多的编译期验证。代价是，语言可能不再附带给人看的文档，工具链也只为 agent 准备。新的 agentic 语言的编译器输出已经很少、对人几乎不可读，却很适合 agent。他承认这不是故意排斥谁，但结果必然是排斥：文档即便存在，也常常被优化成对 agent 高效、对人简短难读，从而把不愿或不能使用 agent 的人关在外面。</p>
+<p>文章后半段从技术判断转到人和社区。他身边有人不会跟上来，而且多数不是能力或钱的问题，而是选择，常常还是有原则的选择。有人宁可离开这个行业。关于这项技术“能不能用”，他认为证据已经压倒性，怀疑者的讨论也转到了道德、伦理、对社区和精神状态的影响。这些担忧他同样在意，但世界不会停下来等我们想清楚。他用 event horizon 形容此刻：已经有完全由 agent 做成、对不用这些工具的人无法进入的项目；有时作者自己离开 agent 也不知道怎么给自己的代码库做贡献，因为脚本、Makefile 和构建配置不再维护，甚至根本不存在。</p>
+<p>他拿 Rust 举例。包括他自己在内，很多人从一开始就抱怨 rustc 慢，而他确信今天其中大部分可以用 agent 在很短时间里修好，因为已经有人在这么做。但 Rust 项目不能、也不想按 Blood 那种方式运转：它建立在大量代码审查、通过 RFC 形成共识，以及维护者对所维护代码的责任感上，这种责任感很难和 agent 的速度并存。项目和社区都还没准备好切换，这可以理解，却把项目放进了棘手的位置，而且它无法永远回避正在发生的事。</p>
+<p>“没有回头路”一节里，他说今天可以让 agent 克隆一个已有项目，得到的往往不只是副本，而是更好的版本：更快、更符合你的需要，还能绕开原项目不得不背的历史包袱。这件事既令人兴奋又令人不安，因为它质疑的不只是程序员、也是人的存在方式。过去三个月，他在为 Earendil 做其他工作的同时，新写了 Python 和 <a target="_blank" rel="noopener" href="https://github.com/earendil-works/djs">JavaScript</a> 的实现，设计了几种编程语言，给路由器换了自写固件，和孩子做了几个 3D 游戏，做了面向 Jackbox 一类游戏的跨平台 <a target="_blank" rel="noopener" href="https://github.com/mitsuhiko/tvpipe">AirPlay</a> 实现和<a target="_blank" rel="noopener" href="https://tvpipe.party/games/">一批游戏</a>，让旧 iPhone 跑起 Linux，写了自己的操作系统，还给一个从中国买来、改过的 CarPlay 适配器部署了 agent。他现在认真在 Rust 之外玩 agentic 编程语言，也常用 vibecode 出来的替代品，替换过去花很多钱买的软件，包括 Photoshop 和 Premiere。</p>
+<p>可若问他这一年真正推动了什么，他的答案是投入 <a target="_blank" rel="noopener" href="https://pi.dev/cli">Pi</a> 和 <a target="_blank" rel="noopener" href="https://pi.dev/roam">Roam</a> 的时间。不是因为其他东西不值得骄傲，而是它们没有多少观众。大家都能以创纪录的速度做出比以往更好的软件，正因为人人都能做，它就很难再让人印象深刻。他做的大多数东西甚至没有再放到 GitHub。朋友和同事不断把最新的 vibecode 作品发给他，单件都很出色，他却很少在意。一个周末就能做出令人印象深刻的 3D 游戏时，这件事本身就不再令人印象深刻；知道有人手写两年也能做出同样的东西，这份分量也没了，因为成品看起来没有区别。<a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Tiny_Glade">Tiny Glade</a> 刚出来时他被震撼过，之后信息流里刷过许多克隆，不少看起来更好。已经无法再用投入其中的人类创造力来评判这些作品，因为分辨不出来了。</p>
+<p>接受这一点之后，问题会变。协作和质量的问题并没有消失，但已经全力投入的人在用自己的经验找答案；因为他们不再争论“要不要用”，所以在探索真正的新地带，而且乐在其中。他借用《Margin Call》里 Jeremy Irons 的那句“既然我们知道音乐已经停了，我们能做什么”，认为承认现实并据此行动本身就有力量。怀念旧做法是自然的，但改变不了方向。</p>
+<p>他描绘了两种开源未来：一种是被生成代码的丰裕摧毁，社区被低质量代码的洪流重创；另一种是做出以往因为能力不够而从未尝试的、更有野心的项目——更好的操作系统、覆盖冷门硬件的开源驱动、更安全也更好用的软件。后一种仍然需要人与人协作，而不是各自单干。软件也不必继续主要服务西方、大量没有翻译；小众职业里的人也可能终于用得上合意的软件。</p>
+<p>他没有因此跳过道德问题和准入问题。这项技术严重偏向能每月拿出 200 美元、参与这场 token 游戏的富裕西方人。有条件的人应当推动真正的普及：开放权重模型、尽快压低 token 价格，并确保法律和监管保护公共领域而不是毁掉它。开源和自由软件社区争取宽松许可下自由可得软件的那场斗争是重要的，而且赢了。现在环境变了：大模型用公开信息训练，但先到的公司正在把门关上。许多社区把这种变化看成生存威胁，风险判断并没有错，但正在发生的很多事，也和他们当初为之奋斗的价值一致。正因为有道德挑战、劳动也可能被彻底重组，他希望那些正在退出讨论的人留下来。</p>
+<p>最后两节把范围扩到权力和下一代。训练这些模型的人认为它们强大到不能信任你我，需要被看守，落到错误的人手里就像核武器。Armin 说他看不到对方看到的东西；但如果他们真这么想，他绝不认为应该由<a target="_blank" rel="noopener" href="https://lucumr.pocoo.org/2026/6/13/americans-only/">驻在两个国家的私营公司</a>来决定对错。这种推动必须来自社会，而社会要做出好的决定，需要心态开放、懂技术的人充当这场尚未发生的对话的中间人。所以他请不同意自己的朋友利用假期想一想，这项技术是否值得<a target="_blank" rel="noopener" href="https://lucumr.pocoo.org/2026/4/11/the-center-has-a-bias/">真正的投入</a>：认真对待风险资本、政治和道德困境，但不让它们成为谈话的终点，并寻找向前的路。</p>
+<p>理由还包括下一代已经把这项技术当作常态。他的孩子面对的是会替他们写程序的搜索引擎、会生成学校学习材料的聊天机器人，周围是直接出现在生活里的强大机器。社交媒体这件事我们已经搞砸过一次；如果大人自己都还没找到合理的相处方式，就让孩子走进去，会非常错误。他多次听到同事半开玩笑或认真地说，自己要去当农民，或住进小屋，因为不确定如何在变化的世界里存在。如果积累了几十年经验的人都不知道怎么应对，孩子又该怎么办？他自称乐观：下一代会找到路，因为人类总会找到。但他们找到的是不是一个我们参与塑造过的世界，仍取决于我们。他更希望开源社区参与塑造那个未来，而不是萎缩到无关紧要；而那些有几十年经验、怀念旧日子的人，恰恰是接下来最缺的声音。</p>
+<h3 id="关键洞察"><a href="#关键洞察" class="headerlink" title="关键洞察"></a>关键洞察</h3><ul>
+<li><strong>瓶颈从人挪到了验证系统</strong>：年初“人是瓶颈”的判断，年底被改成“人正在离开回路，慢的是构建和验证”。风扇声和“几分钟对毫秒”这个对比，比抽象谈效率更具体，也解释了为什么接下来会同时出现面向 agent 的语言和更快的开发环境。</li>
+<li><strong>为 agent 优化的语言会顺带排斥人</strong>：文档和编译器输出被优化成简短、对人难读，并不是阴谋，但效果是把不愿或不能用 agent 的人挡在外面。讨论 agent 工具链时，值得把“对人是否还可进入”单独列成一条标准。</li>
+<li><strong>社区流程和生成速度是两种责任模型</strong>：Rust 的例子说明，慢不只是编译器性能问题，也来自审查、RFC 共识和对代码负责的方式。用 Blood 两个月 150 万行来要求一个共识型项目，会直接撞上它存在的理由。</li>
+<li><strong>软件变多之后，稀缺的是观众和可判断的投入</strong>：他个人做了大量实现，却认为真正推动事情的是 Pi 和 Roam，因为其他作品缺少受众，也因为无法再从成品看出背后的人力。对做开源的人，这意味着“做出来”不再自动等于“有意义”。</li>
+<li><strong>退出讨论本身有代价</strong>：他把怀念旧方式的资深社区成员看成塑造下一阶段最需要的声音，而不是需要被说服离开的阻力。这个立场比单纯催促大家拥抱工具更有建设性，尽管他并没有给出这些人回来之后具体怎么参与决策。</li>
+</ul>
+<h3 id="评价"><a href="#评价" class="headerlink" title="评价"></a>评价</h3><p><strong>优点</strong>：这是一篇有自我修正的年终文章，开头承认一月的判断错了，后面的论证也围绕这个修正展开，而不是事后把自己写成一直正确。个人经历写得很具体，从三个月里做了哪些东西，到为什么仍把 Pi 和 Roam 看得更重，让“丰裕之后什么还算成就”这个判断有落点。对拒绝跟进的朋友，他没有把对方写成能力不足，而是承认那常常是有原则的选择，并点出道德、准入和公司权力这些他自己也放不下的问题。</p>
+<p><strong>不足</strong>：文章是立场鲜明的随笔，不是论证充分的报告。“这项技术能不能用已经由压倒性证据解决”这类句子没有给出证据本身，不同意的读者很难被说服。Blood 的规模和速度被当作能力跃迁的例证，但文中没有说明那 150 万行的质量如何被检验，也没有展开 agentic 语言具体怎样工作。对开源的两种未来，他给出了方向，没有给出社区可以立刻采用的做法。篇幅里个人清单和呼吁占了不少，想找可操作方法的人会觉得落空。</p>
+<p><strong>适用场景</strong>：适合关心 AI 如何改变软件工程、开源治理和开发者社区的人，当作一篇年底的立场文章来读，尤其适合那些正在犹豫要不要继续参与这类讨论的人。不适合当作语言、工具或工程实践的技术说明。</p>
+<p><strong>推荐指数</strong>：⭐⭐⭐⭐ (4&#x2F;5) — 自我修正、瓶颈转移、社区责任和下一代这几条线连得清楚，也没有把反对者简单写成落伍，值得认真读。扣一分是因为关键判断偏断言，技术细节和可执行建议都少。</p>
+<hr>
+<h2 id="2-数学直觉"><a href="#2-数学直觉" class="headerlink" title="2. 数学直觉"></a>2. 数学直觉</h2><p><strong>来源</strong>：<a target="_blank" rel="noopener" href="https://blog.codingnow.com/2026/12/intuitive_feel_for_math.html">https://blog.codingnow.com/2026/12/intuitive_feel_for_math.html</a><br><strong>日期</strong>：2026-12-27</p>
+<h3 id="核心概要-1"><a href="#核心概要-1" class="headerlink" title="核心概要"></a>核心概要</h3><p>文章从一段路上的闲聊开始。云风所在的攀岩小群体最近每周去英西野攀，当天来回，单程两个半小时，五个小时车程总会找话题。昨天聊到给孩子辅导数学，谈到初中常见的“数轴上的动点问题”。他的看法是，许多初等数学问题从更高层次看，都有人类用很多年总结出来的工具；如果真正理解这些工具，而不是死记硬背，再去解中小学题目就是降维打击。他举的例子是：小学高年级那些很难的题，用方程解会简单很多；高中三角公式多而繁杂，用初等几何推也很繁，但理解欧拉公式就能化繁为简。数轴动点问题他读书时似乎没有被当作专门课题，前一阵给云豆讲过几道，才发现它其实是几个数学问题。比如“距离之和的最小值”，属于一维凸分析与凸优化。</p>
+<p>车上的聊天是天马行空。回家后他和 ChatGPT、Gemini 又就这个问题及延伸讨论了半天，觉得有收获，于是做了一份自己整理、而不是复制粘贴的记录。记录的主线很快离开了动点题本身，转到一个更一般的判断：数学里有许多彼此平行的领域——代数研究运算规律与对称性，几何研究空间形状与度量，拓扑研究连续变形后不变的性质，分析研究连续变化和无穷，组合研究离散搭配与计数，概率研究随机事件背后的确定规律并据此预测，逻辑用集合把数学搭起来并讨论什么叫证明，数论研究整数的规律。同一个问题往往能在不同领域里找到不同表示。所以学习中真正重要的不是计算技巧，而是识别问题属于什么结构、能否找到合适的数学语言。数学的强大，不仅在于能用不同方法解决同一个问题，更在于领域之间的转换能让人看见原先没意识到的结构。</p>
+<p>几何被单独拿出来，因为它向人呈现信息的方式不同。教孩子时，他们常一起讨论问题的几何含义，自己解题也常用这个办法。几何能把数学关系变成视觉系统可以直接感知的空间结构，利用人脑已经高度发展的视觉处理能力，不必逐字阅读、理解、推导，就可能直接发现关系。一张图可以同时展示多个关系，也能展示代数不容易直接表达的关系；图像不只是展示已知信息，还可能帮助发现未曾想到的信息。辅助线不是装饰，也不是对结果的展示，而是创造了一个新的推理条件，几何图像因此参与了思考。他也补了一句限制：图像不能保证证明成立，甚至可能因错觉误导，最终仍要用公理和逻辑论证。</p>
+<p>由此他建议，遇到代数问题应尝试改写成几何形式，用来训练同一问题在不同表示之间转换的能力。这种能力重要，是因为它帮助发现领域之间的联系；而且训练一种能力后，提升不只发生在相似任务上，差异很大的任务也可能受益，认知科学里这叫学习迁移，这里指远迁移。表示也不止代数符号和几何图像：还有用文本表达的逻辑、用节点和连线表达的图、把数据做成表格、用代码编码操作过程、用动画表达随时间变化的状态。若换个角度看，数学不只是研究数字、形状、函数和空间，而是一套能把复杂关系编码、转换、推导的系统。代数、几何、图论是不同的编码形式。</p>
+<p>人脑对这些编码的处理能力并不相同。几何特殊，是因为它借用了天然的视觉空间认知；但即便如此，针对性训练仍能显著提高处理其他形式信息的效率，甚至改变理解问题的习惯。这来自人脑的可塑性，而不只受先天认知结构限制。他用云豆作对照：云豆看到 x^2 - y^2 不会有更多联想，他会自然识别成 (x+y)(x-y)，这不是算得快，而是这个结构已经熟悉，被直接认出来。从 6 个数字里任选 3 个有多少组合，孩子可能要打一整张纸的草稿，他脑子里会立刻想到 C(6,3)。区别在于大脑逐渐把零散信息组织成更大的认知单元，降低工作记忆负担，从而能把注意力放到更复杂的问题上。</p>
+<p>后面几段是这种“直接认出结构”在不同题型上的样子。面对给小孩的数字找规律题，他不再像孩子那样碰运气猜，而是先问相邻数字有什么关系、能否找到递推、能否换一种方式计数。做逻辑题时，他会区分充分条件和必要条件，列举命题的逆命题，对逻辑方向有敏感性，避免把两者混淆。概率方面，抛两个六面骰、点数之和为 7 的概率，是带云豆玩卡坦岛时碰到的；孩子会凭直觉判断，更好的办法是枚举所有可能结果、找出满足条件的结果、计算概率，再尝试用反面事件计算。这种训练不是为了记住公式，而是逐渐形成对随机事件的结构化理解。云豆刚上初中，开始接触函数。他教他观察变化，而不只看数值：看 f(x) &#x3D; x^2 时，不只计算不同位置的函数值，更要看 x 增大时函数值如何变化、变化速度是否恒定、靠近零点时有什么特点、离原点越来越远时会怎样，从而逐渐建立函数、变化率和极限的直觉。</p>
+<p>结尾收回到目标：不应只依赖大脑天生擅长的表达方式，而应通过学习建立新的认知优势。训练有素的大脑看到复杂代数式，可能一眼感知到对称性、周期性或不变量，这种体验有点像普通人看到几何图形时的直觉。他认为培养数学能力时很值得追求的，不只是学会知识，还要逐步培养对数学结构的直接感知。</p>
+<h3 id="关键洞察-1"><a href="#关键洞察-1" class="headerlink" title="关键洞察"></a>关键洞察</h3><ul>
+<li><strong>先认结构，再选语言</strong>：文章把“会算”放到次要位置，把识别问题属于什么结构、该用哪一种数学语言放到前面。动点问题被拆成几个问题，其中距离之和的最小值被归到一维凸分析，就是这个判断的入口，可惜正文没有继续把这道题做完。</li>
+<li><strong>换一种表示，是为了看见原来看不见的结构</strong>：不同领域不只是不同解法，转换本身会暴露新的结构。把代数问题改写成几何形式，被他当作可以练习的能力，而不只是某道题的技巧。</li>
+<li><strong>几何的优势来自呈现方式，不是因为它更正确</strong>：图像能同时摆出多个关系，辅助线还能创造新的推理条件；但错觉会误导，所以几何直觉不能替代公理和逻辑。这个限制写得很清楚，避免把“画图”神化。</li>
+<li><strong>熟练表现为模式识别，而不是更快的逐步计算</strong>：x^2 - y^2 被直接看成平方差，组合计数被直接看成 C(6,3)，靠的是把零散信息收成更大的认知块，从而省下工作记忆。这比“多刷题就会了”更具体地说明了直觉从哪里来。</li>
+<li><strong>函数入门也可以从观察变化开始</strong>：对刚接触函数的孩子，他建议不只代入求值，还要看变化是否均匀、靠近零点和远离原点时怎样。这是把后面的变化率和极限，提前变成可以观察的问题。</li>
+</ul>
+<h3 id="评价-1"><a href="#评价-1" class="headerlink" title="评价"></a>评价</h3><p><strong>优点</strong>：文章把一次辅导闲聊整理成关于表示和结构的讨论，例子都来自和孩子相处的具体场景，读起来不空。对几何的长处和限度都写到了，没有把直觉说成可以代替证明。把代数式、组合数、逻辑方向、概率枚举和函数变化放在一起，能看出他所说的“数学直觉”不是一种神秘感觉，而是长期训练后对结构的直接识别。</p>
+<p><strong>不足</strong>：开头提出的数轴动点问题，在说明它包含多个问题、并点到一维凸优化之后就放下了，后文没有给出这道题如何用更高层次的工具来解。和 ChatGPT、Gemini 讨论了半天，记录里也没有写出讨论推进了什么。远迁移被点到，但没有说明这种训练怎样设计、怎样判断迁移发生了。整体是随笔式的整理，观点清楚，展开不够。</p>
+<p><strong>适用场景</strong>：适合正在给孩子辅导数学、或自己想从“刷计算”转向“看结构”的读者，当作一篇教育随笔来读。不适合当作动点问题的解法笔记，也不适合当作系统的数学学习方法。</p>
+<p><strong>推荐指数</strong>：⭐⭐⭐ (3&#x2F;5) — 关于表示转换、模式识别和观察变化的说法具体，也有亲子场景支撑，值得参考。但标题和开头指向的动点问题没有被真正展开，论证停在随笔层面，所以不到推荐档。</p>
+<hr>
+<p><em>本文为自动生成的博客推荐汇总。原文链接：</em></p>
+<ul>
+<li><em>Armin Ronacher：<a target="_blank" rel="noopener" href="https://lucumr.pocoo.org/2026/12/27/endings-and-beginnings/">Endings and Beginnings</a></em></li>
+<li><em>云风的博客：<a target="_blank" rel="noopener" href="https://blog.codingnow.com/2026/12/intuitive_feel_for_math.html">数学直觉</a></em></li>
+</ul>
+</section>
+    
+
+    <footer id="post-meta" class="clearfix">
+        <a href="/about/">
+        <img class="avatar" src="/images/avatar.png">
+        <div>
+            <span class="dark">Api Intelligence Daily Life</span>
+            <span>知识库 &amp; 博客</span>
+        </div>
+        </a>
+        <section id="sharing">
+            <a title="Share to Twitter" class="twitter" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=https://arbow.github.io/2026/12/28/blog-digest-2026-12-28/ - 文摘：博客推荐 - 2026-12-28 @"><span class="icon-twitter">tweet</span></a>
+            <a title="Share to Facebook" class="facebook" href="#" onclick="
+                window.open(
+                  'https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(location.href),
+                  'facebook-share-dialog',
+                  'width=626,height=436');
+                return false;"><span class="icon-facebook-sign">Share</span>
+            </a>
+        </section>
+    </footer>
+
+
+  <section id="comment">
+    <button class="btn" id="loadcmts" onclick="cmts.load();">加载评论</button>
+    <div id="gitment"></div>
+    <script src='/js/gitment.browser.js'></script>
+    <link rel="stylesheet" href=''>
+    <script>
+      var cmts={
+        load:function cmts(){
+          var gitment = new Gitment({
+          
+            id: "文摘：博客推荐 - 2026-12-28",
+          
+            owner: "",
+            repo: "",
+            oauth: {
+              client_id: "",
+              client_secret: "",
+            },
+          })
+          gitment.render('gitment');
+          var loadcmt = document.getElementById("loadcmts");
+          var imyourfather = loadcmt.parentNode;
+          imyourfather.removeChild(loadcmts)
+        }
+      }
+    </script>
+  </section>
+
+
+	<footer id="footer">
+	<div id="social">
+		<p class="small">©  Arbow| Powered by Hexo & 
+			<a target="_blank" rel="noopener" href="https://github.com/F0r3at/Lights"> Lights</a>
+		</p>
+	</div>
+</footer>
+
+</section>
+
+	<script src="//cdnjs.loli.net/ajax/libs/instantclick/3.0.1/instantclick.min.js" data-no-instant></script>
+	<script data-no-instant>
+		
+		InstantClick.init('mousedown');
+	</script>
+
+
+
