@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=0">
+
+  <meta name="description" content="个人知识库与技术笔记">
+
+
+<link rel="alternate" href="/atom.xml" title="Api Intelligence Daily Life" type="application/atom+xml">
+<meta name="theme-color" content="#a1d0f6">
+<title>文摘：博客推荐 - 2027-01-02 - Api Intelligence Daily Life</title>
+<!--[if lt IE 9]><script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script><![endif]-->
+<link rel="shortcut icon" href="/favicon.png">
+
+<link rel="stylesheet" href="/css/style.css">
+
+<nav class="main-nav">
+	
+	    <a href="/">← 主页</a>
+	
+	
+	    <a href="/about/">About</a>
+	
+	    <a href="/archives/">Archives</a>
+	
+	<a class="cta" href="/atom.xml" data-no-instant>订阅</a>
+</nav>
+
+<section id="wrapper">
+    <article class="post">
+    <header>
+        
+            <h1>文摘：博客推荐 - 2027-01-02</h1>
+        
+        <h2 class="headline">Jan 02 2027
+        
+            
+            <a href="/categories/博客推荐/#博客推荐">博客推荐</a>
+        
+        </h2>
+    </header>
+</article>
+<section id="post-body"><p>今日新增 1 篇，来自 Armin Ronacher。他拿一个编译到原生代码的新语言做实验：只把编译器二进制交给 agent，让它自己摸出语言并写出文档。文章真正想纠正的，是把一次性回答里的“幻觉”直接当成 agent 做不成事的理由。</p>
+<hr>
+<h2 id="1-Agents-Don’t-Hallucinate"><a href="#1-Agents-Don’t-Hallucinate" class="headerlink" title="1. Agents Don’t Hallucinate"></a>1. Agents Don’t Hallucinate</h2><p><strong>来源</strong>：<a target="_blank" rel="noopener" href="https://lucumr.pocoo.org/2027/1/1/agents-dont-hallucinate/">https://lucumr.pocoo.org/2027/1/1/agents-dont-hallucinate/</a><br><strong>日期</strong>：2027-01-01</p>
+<h3 id="核心概要"><a href="#核心概要" class="headerlink" title="核心概要"></a>核心概要</h3><p>Armin 开头针对的是一句很常见的话：“LLM 不擅长 X”。他自己采用的判断是，凡是适合上下文学习的事情，LLM 往往都能做，而这类事情其实很多。上下文学习指模型根据当前输入调整行为，这些信息可以来自最初的提示，也可以来自对话里工具调用的结果。他的意思是，当代模型即使面对训练里完全没有的东西，也常常能靠这个过程把问题解决掉。</p>
+<p>他给的例子很具体。可以先按规格做出一门新的编程语言，再只把编译器二进制交给另一个模型，让它仅凭这个二进制写出语言文档。之后既可以接着那段对话，也可以只拿这份文档重新开一个会话，让 agent 用这门语言写程序。过程大致是：模型先用 <code>--help</code> 看编译器能做什么，再导出字符串和符号；关键字和错误信息会暴露不少线索。他这次实验里，二进制里还嵌着标准库源码。模型从错误信息里看出语言有带 handler 的 operation，并把它理解成代数效应，还注意到一种叫 callback binding 的东西。</p>
+<p>难的是 callback binding 的语法。它试了 <code>let x &lt;- f();</code>、<code>let x = &lt;- f();</code> 和 <code>let (x) = f();</code>，都被编译器拒绝。于是它写脚本，把 token 放到不同位置去试，再按错误分组，最后注意到 <code>let fn (</code>，又试了几个程序，得到语言真正接受的 <code>let fn(x: i64) -&gt; i64 = f(3);</code>。有了能跑的写法之后，它继续批量跑小程序，检查算术、整数溢出是否回绕、局部函数能否递归。大约五分钟后，它已经能写出示例程序和一份初步文档。文中给出的示例语言并不干净地对应任何一门现成语言：函数只能写成 <code>let name = fn(...) -&gt; T { ... };</code>，和类型的字段有名字，但构造和匹配按位置进行，并发靠 <code>scope</code>、<code>spawn</code> 和 <code>await</code>，只有 <code>while</code>，还有可以动态注入作用域的 operation，以及把函数体当作回调传进去的特殊写法。作者特别说明，这门语言本身不是用模型做出来的。</p>
+<p>结果并不完美。文档里每个完整程序都能编译运行，但逆向阶段写出的初稿有些不精确，也留下了开放问题。第二个会话拿这份文档去写程序，并修正文档里的错误，大部分问题才被补上。例如初稿说 <code>unit</code> 没有字面量，后来才发现 <code>()</code> 也可以。同样的实验换成 DeepSeek V4.1 Flash 也能做成，路径很不一样，但耗时差不多，也能先写出初步文档，再据此写出程序。</p>
+<p>后半篇把这个实验收成一个判断：这并不令人惊讶，而且早就不该令人惊讶。让他意外的是，许多程序员仍低估 agent 循环里的模型，因为他们默认一次性和循环里的表现差不多。在循环里，幻觉更适合被看成解题过程中可能浪费的 token，而不是阻止找到答案的障碍。对未知任务来说，模型先编一个说法，再被错误排除，本身就是搜索。让这件事成立的是足够好的错误信息：解释器、严格格式的校验器，以及 <a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Lean_(proof_assistant)">Lean</a> 这类形式化验证系统，能给即使较弱的模型足够的反驳。活下来的，是没有东西反驳过的说法，比如前面那个关于 <code>unit</code> 的错误断言，直到有一个程序去测它才被改掉。</p>
+<p>他也由此提出一个工程上的取舍：有时少写说明、让错误的工具调用自己报错，反而更好。错误本身可以充当能力的渐进披露，不必一开始就把所有场景写进提示。他希望工程师调整默认预期：“LLM 做不到”不该是起点。仍有不少事情它们做不好，但这应该靠实际去试，而不是先假定。若一年前失败过，值得再试一次。他还把这件事推到效率之外：这种从外部试探、再把得到的信息用于后续迭代的能力，也是它们擅长攻击现有系统的原因之一，而且不只适用于训练集里见过的开源项目，也包括只能从外面探测、没有源码的专有系统。文末附言承认，正文选用的轨迹更好读，因为二进制字符串里包含带文档注释的标准库源码；他也跑过把这些内容藏起来的编译器，同样成功，只是更慢一些。玩具语言放在 <a target="_blank" rel="noopener" href="https://github.com/mitsuhiko/mlang">GitHub</a>，另有<a target="_blank" rel="noopener" href="https://mitsuhiko.github.io/mlang/">文档</a>，作者提醒不要拿它做正经用途。实验会话是在 <a target="_blank" rel="noopener" href="https://pi.dev/">pi</a> 里用 Claude Opus 5.6 完成的。</p>
+<h3 id="关键洞察"><a href="#关键洞察" class="headerlink" title="关键洞察"></a>关键洞察</h3><ul>
+<li><strong>把“会不会编”和“能不能收敛”分开看</strong>：callback binding 的几种错误写法都是模型猜出来的，但每一次被编译器拒绝，都缩小了下一步的范围。评价 agent 时，更该看它有没有办法发现自己错了，而不是看中间有没有说过错话。</li>
+<li><strong>反馈质量决定试错是否便宜</strong>：作者把关键条件放在错误信息上，而不是放在模型从不犯错上。解释器、格式校验和形式化验证能持续反驳，错误就容易被修掉；没有反驳的断言才会留在文档里。给 agent 接工具时，值得先问这个工具失败时会不会说清楚为什么。</li>
+<li><strong>提示不必一次写全</strong>：如果错误调用会暴露下一步需要的约束，就可以少在开头堆能力说明。这是渐进披露，省下的是那些对当前任务根本用不上的描述。它成立的前提仍是错误信息足够有用，而不是所有工具都适合这样用。</li>
+<li><strong>一次成功的逆向，不等于初稿文档可靠</strong>：第一轮文档里的完整程序都能跑，但仍把 <code>unit</code> 的字面量说错了，要到第二个会话真正写程序时才改掉。能从二进制写出文档，和文档已经准确，是两件事。</li>
+<li><strong>默认说“做不到”会漏掉已经变了的能力</strong>：作者没有说模型什么都能做，而是说失败应该试出来。对一年前失败过的任务再试一次，比沿用旧印象更稳妥。这个实验本身也提醒，演示轨迹可能比最难的设定更好读，附言里藏起标准库源码的版本才是更硬的对照。</li>
+</ul>
+<h3 id="评价"><a href="#评价" class="headerlink" title="评价"></a>评价</h3><p><strong>优点</strong>：实验设计清楚，而且作者把过程写到了可以复查的程度：从 <code>--help</code>、字符串和错误信息开始，到错误语法被逐个排除，再到批量小程序探边界，读者能看见上下文学习具体发生在哪一步。示例语言的特殊之处也被点明，说明任务不是套用某一门已知语言的语法。更难得的是附言没有把更好读的轨迹当成全部事实：标准库源码嵌在二进制里确实帮了大忙，藏起来之后仍然成功，只是更慢。第二个模型和第二个会话也让结论不只依赖一次顺利的演示。把幻觉重新定义成循环里的试错成本，这个说法比笼统争论模型聪不聪明更有用。</p>
+<p><strong>不足</strong>：标题说的是 agent 不会幻觉，正文实际论证的是幻觉在有反馈的循环里不一定妨碍求解。这是一个有条件的判断，标题比论证更满。实验对象是一门作者明确说不要用于正经用途的玩具语言，而且编译器会给出可用的错误；文章没有讨论反馈含糊、错误会误导、或者根本没有可执行检查的任务。DeepSeek V4.1 Flash 的对照只说路径不同、耗时相近、结果成功，没有给出可比较的细节。攻击现有系统的那一段是推论，用来说明这种能力的影响面，但没有展开边界，读起来像提醒，不像论证。页面上的会话记录依赖 JavaScript 查看器，只读文字的人看不到那些逐步试错。</p>
+<p><strong>适用场景</strong>：适合正在用 coding agent、并且还在用“模型会不会一本正经地胡说”来判断它能不能接手陌生任务的工程师。也适合关心工具错误信息、提示长度和验证回路怎么设计的人。不适合当作这门玩具语言的教程，也不适合当作对幻觉问题的完整实证研究：它是一篇有具体实验支撑的观点文章。</p>
+<p><strong>推荐指数</strong>：⭐⭐⭐⭐ (4&#x2F;5) — 实验过程具体，作者也主动交代了标准库源码带来的便利，并把“错误反馈”放到了比“模型别猜错”更核心的位置，值得推荐。扣一分是因为标题比论证更绝对，样本是一门玩具语言，反馈失效时这个结论还能否成立，文中没有回答。</p>
+<hr>
+<p><em>本文为自动生成的博客推荐汇总。原文链接：</em></p>
+<ul>
+<li><em>Armin Ronacher：<a target="_blank" rel="noopener" href="https://lucumr.pocoo.org/2027/1/1/agents-dont-hallucinate/">Agents Don’t Hallucinate</a></em></li>
+</ul>
+</section>
+    
+
+    <footer id="post-meta" class="clearfix">
+        <a href="/about/">
+        <img class="avatar" src="/images/avatar.png">
+        <div>
+            <span class="dark">Api Intelligence Daily Life</span>
+            <span>知识库 &amp; 博客</span>
+        </div>
+        </a>
+        <section id="sharing">
+            <a title="Share to Twitter" class="twitter" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=https://arbow.github.io/2027/01/02/blog-digest-2027-01-02/ - 文摘：博客推荐 - 2027-01-02 @"><span class="icon-twitter">tweet</span></a>
+            <a title="Share to Facebook" class="facebook" href="#" onclick="
+                window.open(
+                  'https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(location.href),
+                  'facebook-share-dialog',
+                  'width=626,height=436');
+                return false;"><span class="icon-facebook-sign">Share</span>
+            </a>
+        </section>
+    </footer>
+
+
+  <section id="comment">
+    <button class="btn" id="loadcmts" onclick="cmts.load();">加载评论</button>
+    <div id="gitment"></div>
+    <script src='/js/gitment.browser.js'></script>
+    <link rel="stylesheet" href=''>
+    <script>
+      var cmts={
+        load:function cmts(){
+          var gitment = new Gitment({
+          
+            id: "文摘：博客推荐 - 2027-01-02",
+          
+            owner: "",
+            repo: "",
+            oauth: {
+              client_id: "",
+              client_secret: "",
+            },
+          })
+          gitment.render('gitment');
+          var loadcmt = document.getElementById("loadcmts");
+          var imyourfather = loadcmt.parentNode;
+          imyourfather.removeChild(loadcmts)
+        }
+      }
+    </script>
+  </section>
+
+
+	<footer id="footer">
+	<div id="social">
+		<p class="small">©  Arbow| Powered by Hexo & 
+			<a target="_blank" rel="noopener" href="https://github.com/F0r3at/Lights"> Lights</a>
+		</p>
+	</div>
+</footer>
+
+</section>
+
+	<script src="//cdnjs.loli.net/ajax/libs/instantclick/3.0.1/instantclick.min.js" data-no-instant></script>
+	<script data-no-instant>
+		
+		InstantClick.init('mousedown');
+	</script>
+
+
+
